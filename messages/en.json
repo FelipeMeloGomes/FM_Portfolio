@@ -77,8 +77,10 @@
     "details": "Details"
   },
   "books": {
-    "title": "Books Read",
-    "subtitle": "Books I've read, am reading, or want to read.",
+    "title": "Books",
+    "subtitle": "Five books on the shelf: three read and two queued. From algorithms and SQL to architecture and clean code.",
+    "shelfLabel": "Bookshelf",
+    "filterLabel": "Filter books",
     "status": {
       "all": "All",
       "reading": "Reading",

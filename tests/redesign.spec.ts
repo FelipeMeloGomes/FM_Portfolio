@@ -147,3 +147,33 @@ test.describe("Certifications", () => {
     await expect(page.locator(".cert-preview")).toBeHidden();
   });
 });
+
+test.describe("Books", () => {
+  test("mantem filtros e mostra cinco capas", async ({ page }) => {
+    await page.goto("/pt");
+    await expect(page.locator("section#books h2")).toHaveText("Livros");
+    await expect(page.locator("[data-testid='book-card']")).toHaveCount(5);
+    await expect(
+      page.locator("[data-testid='book-filter']").first()
+    ).toBeVisible();
+    await page
+      .locator("[data-testid='book-filter']")
+      .filter({ hasText: "Quero ler" })
+      .click();
+    await expect(page.locator("[data-testid='book-card']")).toHaveCount(2);
+  });
+
+  test("estante rola na horizontal no mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/pt");
+    const shelf = page.locator("ul.books");
+    const state = await shelf.evaluate((el) => ({
+      display: getComputedStyle(el).display,
+      overflowX: getComputedStyle(el).overflowX,
+      scrollable: el.scrollWidth > el.clientWidth,
+    }));
+    expect(state.display).toBe("flex");
+    expect(["auto", "scroll"]).toContain(state.overflowX);
+    expect(state.scrollable).toBe(true);
+  });
+});

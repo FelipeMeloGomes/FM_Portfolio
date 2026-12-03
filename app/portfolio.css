@@ -837,6 +837,30 @@
     border: 1px solid var(--pf-line-strong);
   }
 
+  .books__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .books__filters .filter {
+    padding: 8px 12px;
+    border: 1px solid var(--pf-line);
+    color: var(--pf-muted);
+    font-size: 12.5px;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .books__filters .filter.is-active {
+    border-color: var(--pf-blue);
+    color: var(--pf-blue);
+    background: var(--pf-blue-soft);
+  }
+  .books__empty {
+    padding: 34px 0;
+    color: var(--pf-muted);
+    font-size: 0.9rem;
+  }
+
   /* Contact */
   .contact {
     position: relative;

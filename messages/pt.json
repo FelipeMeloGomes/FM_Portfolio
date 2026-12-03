@@ -77,8 +77,10 @@
     "details": "Detalhes"
   },
   "books": {
-    "title": "Livros Lidos",
-    "subtitle": "Livros que li, estou lendo ou pretendo ler.",
+    "title": "Livros",
+    "subtitle": "Cinco livros na estante: três lidos e dois na fila. De algoritmos e SQL a arquitetura e código limpo.",
+    "shelfLabel": "Estante de livros",
+    "filterLabel": "Filtrar livros",
     "status": {
       "all": "Todos",
       "reading": "Lendo",
