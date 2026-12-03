@@ -56,7 +56,7 @@
   },
   "projects": {
     "title": "Projetos",
-    "subtitle": "Projetos selecionados nos quais trabalhei, utilizando tecnologias modernas e boas práticas de desenvolvimento.",
+    "subtitle": "Dois produtos full-stack em produção, do modelo de dados ao deploy.",
     "demo": "Produção",
     "code": "Código",
     "details": "Detalhes"

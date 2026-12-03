@@ -83,3 +83,16 @@ test.describe("Hero", () => {
     expect(clip).toBe("none");
   });
 });
+
+test.describe("Projects", () => {
+  test("usa linhas editoriais com link de producao", async ({ page }) => {
+    await page.goto("/pt");
+    const cards = page.locator("#projects [data-testid='project-card']");
+    await expect(cards).toHaveCount(2);
+    await expect(cards.first()).toHaveAttribute(
+      "href",
+      "https://fm-blog.vercel.app/"
+    );
+    await expect(cards.first().locator("img")).toBeVisible();
+  });
+});

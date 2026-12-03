@@ -56,7 +56,7 @@
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "Selected projects I've worked on, using modern technologies and development best practices.",
+    "subtitle": "Two full-stack products in production, from data model to deploy.",
     "demo": "Production",
     "code": "Code",
     "details": "Details"
