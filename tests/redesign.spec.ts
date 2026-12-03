@@ -195,3 +195,45 @@ test.describe("Contact", () => {
     await expect(contact.locator("form")).toHaveCount(0);
   });
 });
+
+test.describe("Composition and responsive", () => {
+  test("ordem das secoes segue o mockup", async ({ page }) => {
+    await page.goto("/pt");
+    const ids = await page
+      .locator("main > section")
+      .evaluateAll((els) => els.map((el) => el.id));
+    expect(ids).toEqual([
+      "home",
+      "projects",
+      "about",
+      "carreira",
+      "certifications",
+      "books",
+      "contact",
+    ]);
+  });
+
+  test("tema salvo vence o sistema", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+    await page.goto("/pt");
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  test("sem escolha salva, segue o sistema", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.addInitScript(() => localStorage.removeItem("theme"));
+    await page.goto("/pt");
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  test("nao ha overflow horizontal em 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/pt");
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+});
