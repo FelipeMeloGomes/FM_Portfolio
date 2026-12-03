@@ -118,17 +118,7 @@
     "githubCta": "Ver GitHub",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "email": "Email",
-    "form": {
-      "name": "Seu nome",
-      "email": "Seu email",
-      "subject": "Assunto",
-      "message": "Sua mensagem",
-      "send": "Enviar mensagem",
-      "sending": "Enviando...",
-      "success": "Mensagem enviada com sucesso!",
-      "error": "Erro ao enviar. Tente novamente."
-    }
+    "email": "Email"
   },
   "footer": {
     "copyright": "Feito",

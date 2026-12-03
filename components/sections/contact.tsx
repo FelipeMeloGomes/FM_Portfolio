@@ -1,16 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-
-const ContactForm = dynamic(
-  () => import("@/components/contact-form").then((mod) => mod.ContactForm),
-  {
-    ssr: false,
-    loading: () => <div className="contact__form-loading" />,
-  }
-);
 
 export function Contact() {
   const t = useTranslations("contact");
@@ -62,10 +53,6 @@ export function Contact() {
               Email <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
-        </div>
-
-        <div className="contact__form">
-          <ContactForm />
         </div>
       </div>
     </section>

@@ -925,50 +925,6 @@
   .contact__links a:hover { color: #fff; }
   .contact__links svg { width: 11px; height: 11px; }
 
-  .contact__form {
-    margin-top: clamp(38px, 5vw, 54px);
-    padding-top: 26px;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-    max-width: 560px;
-  }
-  .contact__form-loading {
-    width: 100%;
-    height: 260px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.04);
-  }
-  .contact-field {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #f2f6ff;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
-  }
-  .contact-field::placeholder { color: rgba(242, 246, 255, 0.55); }
-  .contact-field:focus {
-    outline: none;
-    border-color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-  }
-  .contact-field--area { resize: none; }
-  .contact-submit {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 13px 22px;
-    border-radius: 2px;
-    background: #f2f6ff;
-    color: var(--pf-blue-deep);
-    font-weight: 500;
-    transition: background-color 0.18s ease, opacity 0.18s ease;
-  }
-  .contact-submit:hover { background: #fff; }
-  .contact-submit:disabled { opacity: 0.55; cursor: not-allowed; }
-
   /* Footer */
   .site-footer { padding: 26px 0; background: var(--pf-paper); }
   .site-footer__inner {

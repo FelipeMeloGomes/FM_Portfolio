@@ -181,6 +181,7 @@ test.describe("Books", () => {
 test.describe("Contact", () => {
   test("usa email real e links corretos", async ({ page }) => {
     await page.goto("/pt");
+    await page.waitForLoadState("networkidle");
     const contact = page.locator("section#contact");
     await expect(contact.locator("h2")).toContainText(
       "Vamos construir algo que funcione"
@@ -191,5 +192,6 @@ test.describe("Contact", () => {
     await expect(
       contact.locator("a[href='https://www.linkedin.com/in/felipemelog/']").first()
     ).toBeVisible();
+    await expect(contact.locator("form")).toHaveCount(0);
   });
 });

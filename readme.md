@@ -95,9 +95,6 @@ Portfólio pessoal de desenvolvedor fullstack, showcasing projetos, habilidades 
 ### Theming
 - **next-themes** — Dark/Light mode com suppressHydrationWarning
 
-### Forms
-- **@emailjs/browser** — Formulário de contato funcional
-
 ### Analytics
 - **@umami/is** — API client para analytics
 
@@ -132,7 +129,6 @@ Portfólio pessoal de desenvolvedor fullstack, showcasing projetos, habilidades 
 │   └── layout.tsx         # Layout raiz
 ├── components/
 │   ├── command-palette.tsx # Cmd+K navegação
-│   ├── contact-form.tsx   # Formulário EmailJS
 │   ├── footer.tsx         # Rodapé
 │   ├── navbar.tsx         # Navegação com scroll effects
 │   ├── scroll-progress.tsx
@@ -143,7 +139,6 @@ Portfólio pessoal de desenvolvedor fullstack, showcasing projetos, habilidades 
 │   ├── umami-analytics.tsx
 │   ├── skeleton.tsx
 │   ├── json-ld.tsx        # Schema de Person
-│   ├── contact-form.tsx
 │   ├── ui/
 │   │   ├── cursor.tsx     # Cursor customizado
 │   │   └── tooltip.tsx   # Tooltip reutilizável
@@ -239,11 +234,6 @@ Abra [http://localhost:3000/pt](http://localhost:3000/pt) no navegador.
 UMAMI_SITE_ID=seu-site-id
 UMAMI_API_KEY=sua-api-key
 UMAMI_API_URL=https://api.umami.is/v1
-
-# EmailJS (obrigatório para formulário de contato)
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_xxx
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=template_xxx
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=sua-public-key
 ```
 
 ### Apenas CI/CD (GitHub Secrets)
