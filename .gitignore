@@ -1,15 +1,28 @@
-node_modules
-.next
-dist
-build
+# OS
 .DS_Store
-*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Local env
 .env
 .env.local
+.env.*.local
+
+# Vercel
 .vercel
-tsconfig.tsbuildinfo
-public/sw.js
-lighthouse-report.html
-lighthouse-report-en.html
-/playwright-report/
-/test-results/
+
+# Mockup reference (not deployed)
+mockups/
+
+# Dev tooling
+.superpowers/
+.superpowers-baseline.txt
+
+# Test artifacts (if any)
+playwright-report/
+test-results/
+
+# Logs
+*.log
