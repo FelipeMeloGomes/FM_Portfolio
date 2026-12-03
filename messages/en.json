@@ -17,12 +17,14 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "name": "Felipe Melo",
+    "name": "Felipe Melo Gomes",
+    "status": "Available for projects",
+    "scroll": "Scroll to see the projects",
     "role": "Full-Stack Developer",
-    "description": "Junior Full-Stack Developer specialized in React, Next.js, and Laravel.",
-    "downloadCV": "Download CV",
-    "contactMe": "Contact me",
-    "viewProjects": "View Projects"
+    "description": "I build complete web products, from the database to the interface. I work with React, Next.js, TypeScript and Laravel, focused on clean code and real value.",
+    "downloadCV": "Download résumé",
+    "contactMe": "Talk to me",
+    "viewProjects": "View projects"
   },
   "about": {
     "title": "About",

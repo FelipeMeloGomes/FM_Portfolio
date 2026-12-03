@@ -61,3 +61,25 @@ test.describe("Header and footer", () => {
     );
   });
 });
+
+test.describe("Hero", () => {
+  test("mostra nome completo, papel e curriculo", async ({ page }) => {
+    await page.goto("/pt");
+    await expect(page.locator("#home h1")).toHaveText("Felipe Melo Gomes");
+    await expect(page.locator(".hero__role")).toContainText("Desenvolvedor Full-Stack");
+    await expect(
+      page.locator("a[href*='FelipeMeloGomesDesenvolvedorFullStack.pdf']")
+    ).toBeVisible();
+  });
+
+  test("permanece legivel com movimento reduzido", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/pt");
+    await expect(page.locator("#home h1")).toBeVisible();
+    await expect(page.locator(".hero__role")).toBeVisible();
+    const clip = await page
+      .locator("#home h1")
+      .evaluate((el) => getComputedStyle(el).clipPath);
+    expect(clip).toBe("none");
+  });
+});
