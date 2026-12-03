@@ -28,11 +28,25 @@
   },
   "about": {
     "title": "Sobre",
-    "subtitle": "Minha história",
-    "viewSkills": "Ver Skills",
-    "paragraph1": "Construo soluções web completas que transformam dados dispersos em insights acionáveis. Mais recentemente, como Desenvolvedor Full-Stack Júnior na Nucleogov, projetei e construí um dashboard centralizado que substituiu planilhas manuais de cadastro de leis em mais de 200 municípios de 4 estados brasileiros.",
-    "paragraph2": "O sistema automatizou a extração de dados via web scraping, implementou APIs REST e eliminou trabalho manual de relatórios com geração em PDF e Excel — tudo construído com Next.js, React, TypeScript e Laravel. Trabalho em todo o stack incluindo PHP, Node.js, PostgreSQL e testes automatizados com Pest, sempre focado em código limpo, boas práticas e entrega de valor real.",
-    "paragraph3": "Sou Tecnólogo em Análise e Desenvolvimento de Sistemas (UNOPAR) e Pós-graduado em Desenvolvimento Fullstack. Estou sempre explorando novas tecnologias através de projetos pessoais e livros sobre arquitetura de software e algoritmos. Vamos nos conectar se você está em projetos interessantes ou busca um desenvolvedor dedicado!"
+    "lead": "Menos ruído, mais clareza. Interfaces calmas para sistemas que precisam funcionar todos os dias.",
+    "statement": "Código limpo, interfaces calmas e sistemas que resolvem problemas reais.",
+    "paragraph1": "Trabalho em todo o stack: React, Next.js, TypeScript e Laravel. Na Nucleogov, construí um dashboard que substituiu planilhas manuais em mais de 200 municípios.",
+    "paragraph2": "Tecnólogo em Análise e Desenvolvimento de Sistemas e pós-graduado em Desenvolvimento Fullstack. Estou sempre estudando arquitetura, algoritmos e a próxima ferramenta que faz diferença.",
+    "stackLabel": "Stack",
+    "facts": {
+      "education": {
+        "label": "Formação",
+        "value": "ADS (UNOPAR) e pós-graduação em Desenvolvimento Fullstack"
+      },
+      "reading": {
+        "label": "Lendo agora",
+        "value": "Arquitetura Limpa, de Robert C. Martin"
+      },
+      "focus": {
+        "label": "Foco",
+        "value": "Produtos web full-stack, do dado à interface"
+      }
+    }
   },
   "stats": {
     "projects": "Projetos",

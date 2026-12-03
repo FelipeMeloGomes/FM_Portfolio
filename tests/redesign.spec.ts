@@ -96,3 +96,16 @@ test.describe("Projects", () => {
     await expect(cards.first().locator("img")).toBeVisible();
   });
 });
+
+test.describe("About and stack", () => {
+  test("sobre contem a stack acessivel por #skills", async ({ page }) => {
+    await page.goto("/pt");
+    await expect(page.locator("section#about")).toContainText(
+      "Código limpo, interfaces calmas"
+    );
+    const stack = page.locator("#skills");
+    await expect(stack).toBeVisible();
+    await expect(stack.locator("h3")).toHaveCount(3);
+    await expect(stack.locator("li")).toHaveCount(12);
+  });
+});

@@ -28,11 +28,25 @@
   },
   "about": {
     "title": "About",
-    "subtitle": "My story",
-    "viewSkills": "View Skills",
-    "paragraph1": "I build full-stack web solutions that turn scattered data into actionable insights. Most recently, as a Junior Full-Stack Developer at Nucleogov, I architected and built a centralized dashboard that replaced manual Excel-based law registration across 200+ municipalities in 4 Brazilian states.",
-    "paragraph2": "The system automated data extraction via web scraping, implemented REST APIs, and cut manual reporting work through PDF/Excel generation — all built with Next.js, React, TypeScript, and Laravel. I work across the full stack including PHP, Node.js, PostgreSQL, and automated testing with Pest, always focusing on clean code, best practices, and delivering real value.",
-    "paragraph3": "I hold a degree in Systems Analysis and Development (UNOPAR) and a Postgraduate degree in Fullstack Development. I'm constantly exploring new technologies through personal projects and books on software architecture and algorithms. Let's connect if you're working on interesting projects or looking for a dedicated developer!"
+    "lead": "Less noise, more clarity. Calm interfaces for systems that must work every day.",
+    "statement": "Clean code, calm interfaces, and systems that solve real problems.",
+    "paragraph1": "I work across the stack: React, Next.js, TypeScript and Laravel. At Nucleogov, I built a dashboard that replaced manual spreadsheets across 200+ municipalities.",
+    "paragraph2": "I hold a degree in Systems Analysis and Development and a postgraduate degree in Fullstack Development. I'm always studying architecture, algorithms, and the next tool that makes a difference.",
+    "stackLabel": "Stack",
+    "facts": {
+      "education": {
+        "label": "Education",
+        "value": "Systems Analysis and Development (UNOPAR) and a postgraduate degree in Fullstack Development"
+      },
+      "reading": {
+        "label": "Reading now",
+        "value": "Clean Architecture, by Robert C. Martin"
+      },
+      "focus": {
+        "label": "Focus",
+        "value": "Full-stack web products, from data to interface"
+      }
+    }
   },
   "stats": {
     "projects": "Projects",

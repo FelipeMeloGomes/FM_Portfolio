@@ -5,7 +5,6 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { About } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
-import { Skills } from "@/components/sections/skills";
 import {
   SkeletonBookCard,
   SkeletonCard,
@@ -115,7 +114,6 @@ export default function Home() {
         <Projects />
         <About />
         <Timeline />
-        <Skills />
         <Certifications />
         <Books />
         <Contact />

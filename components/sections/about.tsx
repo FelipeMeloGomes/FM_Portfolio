@@ -1,136 +1,63 @@
 "use client";
 
-import { m, useInView, useReducedMotion } from "framer-motion";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
-import { Code2 } from "lucide-react";
-
-const variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" as const },
-  },
-};
-
-function AboutIcon() {
-  return (
-    <div className="order-1 md:order-2 flex justify-center">
-      <div
-        aria-hidden="true"
-        className="relative w-48 h-48 md:w-64 md:h-64 rounded-2xl border border-border bg-gradient-to-br from-accent/15 via-muted to-muted flex items-center justify-center"
-      >
-        <div className="absolute inset-4 rounded-xl border border-dashed border-accent/30" />
-        <Code2
-          className="relative w-20 h-20 md:w-24 md:h-24 text-accent"
-          strokeWidth={1.25}
-        />
-      </div>
-    </div>
-  );
-}
-
-function AboutContent() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px", amount: 0.1 });
-  const shouldReduceMotion = useReducedMotion();
-  const t = useTranslations("about");
-
-  const finalVariants = shouldReduceMotion
-    ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
-    : variants;
-
-  return (
-    <section id="about" className="py-20 bg-muted/30">
-      <m.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={finalVariants}
-        className="container mx-auto max-w-4xl px-4"
-      >
-        <h2 className="text-3xl font-bold mb-12 text-center">
-          {t("title")} <span className="text-accent">{t("subtitle")}</span>
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              {t("paragraph1")}
-            </p>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              {t("paragraph2")}
-            </p>
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              {t("paragraph3")}
-            </p>
-            <Link
-              href="#skills"
-              className="inline-flex items-center justify-center px-6 py-3 border border-border rounded-md hover:bg-muted transition-colors"
-            >
-              {t("viewSkills")}
-            </Link>
-          </div>
-
-          <AboutIcon />
-        </div>
-      </m.div>
-    </section>
-  );
-}
-
-function AboutStatic() {
-  const t = useTranslations("about");
-
-  return (
-    <section id="about" className="py-20 bg-muted/30">
-      <div className="container mx-auto max-w-4xl px-4">
-        <h2 className="text-3xl font-bold mb-12 text-center">
-          {t("title")} <span className="text-accent">{t("subtitle")}</span>
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              {t("paragraph1")}
-            </p>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              {t("paragraph2")}
-            </p>
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              {t("paragraph3")}
-            </p>
-            <Link
-              href="#skills"
-              className="inline-flex items-center justify-center px-6 py-3 border border-border rounded-md hover:bg-muted transition-colors"
-            >
-              {t("viewSkills")}
-            </Link>
-          </div>
-
-          <div className="order-1 md:order-2 flex justify-center">
-            <div className="w-48 h-48 md:w-64 md:h-64 bg-muted rounded-2xl flex items-center justify-center">
-              <span className="text-8xl">💼</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+import { skillGroups } from "@/src/data/skills";
 
 export function About() {
-  const [mounted, setMounted] = useState(false);
+  const t = useTranslations("about");
+  const tSkills = useTranslations("skills");
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  return (
+    <section
+      id="about"
+      className="section section--line"
+      aria-labelledby="aboutTitle"
+    >
+      <div className="wrap">
+        <header className="section__head">
+          <h2 className="section__title" id="aboutTitle">
+            {t("title")}
+          </h2>
+          <p className="section__lead">{t("lead")}</p>
+        </header>
 
-  if (!mounted) {
-    return <AboutStatic />;
-  }
+        <div className="about__grid">
+          <p className="about__statement">{t("statement")}</p>
 
-  return <AboutContent />;
+          <div className="about__copy">
+            <p>{t("paragraph1")}</p>
+            <p>{t("paragraph2")}</p>
+
+            <dl className="about__facts">
+              <div className="about__fact">
+                <dt>{t("facts.education.label")}</dt>
+                <dd>{t("facts.education.value")}</dd>
+              </div>
+              <div className="about__fact">
+                <dt>{t("facts.reading.label")}</dt>
+                <dd>{t("facts.reading.value")}</dd>
+              </div>
+              <div className="about__fact">
+                <dt>{t("facts.focus.label")}</dt>
+                <dd>{t("facts.focus.value")}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div className="stack" id="skills" aria-label={t("stackLabel")}>
+          {(["frontend", "backend", "tools"] as const).map((group) => (
+            <div className="stack__col" key={group}>
+              <h3>{tSkills(group)}</h3>
+              <ul>
+                {skillGroups[group].map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
