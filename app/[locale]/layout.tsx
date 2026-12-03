@@ -1,5 +1,6 @@
 import { domAnimation, LazyMotion } from "framer-motion";
 import type { Metadata } from "next";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -12,6 +13,20 @@ import { Cursor } from "@/components/ui/cursor";
 import { UmamiAnalytics } from "@/components/umami-analytics";
 
 const locales = ["pt", "en"];
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
 
 const SITE_URL = process.env.SITE_URL || "https://felipemelo.dev";
 
@@ -110,7 +125,11 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${archivo.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <JsonLd locale={locale} />
       </head>

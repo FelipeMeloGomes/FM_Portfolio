@@ -2,91 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: "Outfit";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/outfit/outfit-regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Outfit";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/outfit/outfit-medium.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Outfit";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/outfit/outfit-bold.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/jetbrains-mono/jetbrains-mono-v24-latin-regular.woff2") format("woff2");
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/jetbrains-mono/jetbrains-mono-v24-latin-700.woff2") format("woff2");
-}
-
-:root,
-.dark {
-  --font-outfit: "Outfit", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-}
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 100% 50%;
+    --background: 220 20% 97.1%;
+    --foreground: 216 60% 9.8%;
+    --muted: 215 23% 94%;
+    --muted-foreground: 214.7 17.4% 42.7%;
+    --accent: 228.2 100% 56.1%;
     --accent-foreground: 0 0% 100%;
-    --border: 214.3 31.8% 91.4%;
+    --border: 215 23.1% 89.8%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 216 60% 9.8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 210 100% 50%;
+    --popover-foreground: 216 60% 9.8%;
+    --primary: 228.2 100% 56.1%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 84% 4.9%;
+    --secondary: 215 23% 94%;
+    --secondary-foreground: 216 60% 9.8%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
-    --ring: 210 100% 50%;
-    --radius: 1rem;
+    --ring: 228.2 100% 56.1%;
+    --radius: 0.125rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 210 100% 65%;
-    --accent-foreground: 0 0% 100%;
-    --border: 217.2 32.6% 17.5%;
-    --card: 222.2 84% 9.5%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 9.5%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 100% 65%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --background: 218.6 46.7% 5.9%;
+    --foreground: 217.5 61.5% 94.9%;
+    --muted: 216 31% 12%;
+    --muted-foreground: 215.4 20.2% 62.2%;
+    --accent: 222.7 100% 71.4%;
+    --accent-foreground: 218.6 46.7% 5.9%;
+    --border: 216.4 34.1% 16.1%;
+    --card: 219 43.5% 9%;
+    --card-foreground: 217.5 61.5% 94.9%;
+    --popover: 219 43.5% 9%;
+    --popover-foreground: 217.5 61.5% 94.9%;
+    --primary: 222.7 100% 71.4%;
+    --primary-foreground: 218.6 46.7% 5.9%;
+    --secondary: 216 31% 12%;
+    --secondary-foreground: 217.5 61.5% 94.9%;
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
-    --ring: 210 100% 65%;
+    --ring: 222.7 100% 71.4%;
   }
 }
 
@@ -96,7 +53,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-outfit);
+    font-family: var(--font-archivo), system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
   h1, h2, h3, h4, h5, h6 {
@@ -106,7 +63,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 88px;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 72px;
+  }
 }
 
 @layer utilities {
@@ -122,7 +85,7 @@ html {
 }
 
 ::selection {
-  background-color: hsl(var(--accent) / 0.3);
+  background-color: var(--pf-selection, #c9d6ff);
 }
 
 ::-webkit-scrollbar {
@@ -134,10 +97,10 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--accent) / 0.5);
+  background: var(--pf-blue, #1f4bff);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--accent));
+  background: var(--pf-blue-deep, #0b2a7a);
 }

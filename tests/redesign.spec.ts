@@ -1,0 +1,63 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Redesign foundation", () => {
+  test("aplica os tokens do redesign", async ({ page }) => {
+    await page.goto("/pt");
+    const tokens = await page.evaluate(() => {
+      const s = getComputedStyle(document.documentElement);
+      return {
+        paper: s.getPropertyValue("--pf-paper").trim(),
+        blue: s.getPropertyValue("--pf-blue").trim(),
+        background: s.getPropertyValue("--background").trim(),
+      };
+    });
+    expect(tokens.paper).toBe("#f6f7f9");
+    expect(tokens.blue).toBe("#1f4bff");
+    expect(tokens.background).toBe("220 20% 97.1%");
+  });
+});
+
+test.describe("Header and footer", () => {
+  test("navbar tem os destinos do redesign", async ({ page }) => {
+    await page.goto("/pt");
+    for (const href of [
+      "#home",
+      "#projects",
+      "#about",
+      "#skills",
+      "#carreira",
+      "#certifications",
+      "#books",
+      "#contact",
+    ]) {
+      await expect(
+        page.locator(`header nav a[href="${href}"]`).first()
+      ).toBeAttached();
+    }
+  });
+
+  test("menu movel abre, fecha e fecha com Escape", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/pt");
+    const menu = page.locator(".menu-btn");
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".mobile-nav")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("so um link da navbar fica ativo", async ({ page }) => {
+    await page.goto("/pt");
+    await expect(page.locator("nav a[aria-current='true']")).toHaveCount(1);
+  });
+
+  test("rodape mostra o nome completo", async ({ page }) => {
+    await page.goto("/pt");
+    await expect(page.locator("footer.site-footer")).toContainText(
+      "Felipe Melo Gomes"
+    );
+  });
+});
