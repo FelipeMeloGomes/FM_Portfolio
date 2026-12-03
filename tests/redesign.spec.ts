@@ -124,3 +124,26 @@ test.describe("Career", () => {
     );
   });
 });
+
+test.describe("Certifications", () => {
+  test("lista 12 itens e atualiza a previa", async ({ page }) => {
+    await page.goto("/pt");
+    const rows = page.locator("#certifications .cert-row");
+    await expect(rows).toHaveCount(12);
+    await expect(rows.first()).toContainText("Anthropic Claude 101");
+    await expect(rows.first()).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/felipemelog/details/certifications/"
+    );
+    await rows.nth(1).hover();
+    await expect(page.locator(".cert-caption")).toContainText(
+      "AWS Cloud Practitioner"
+    );
+  });
+
+  test("previa de certificado some no mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/pt");
+    await expect(page.locator(".cert-preview")).toBeHidden();
+  });
+});
