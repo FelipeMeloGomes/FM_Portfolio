@@ -78,12 +78,6 @@ html {
   }
 }
 
-@media (pointer: fine) {
-  * {
-    cursor: none !important;
-  }
-}
-
 ::selection {
   background-color: var(--pf-selection, #c9d6ff);
 }

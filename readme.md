@@ -29,7 +29,6 @@ Portfólio pessoal de desenvolvedor fullstack, showcasing projetos, habilidades 
 
 ### Experiência do Usuário
 - **Dark/Light Mode** — Toggle manual com detecção de preferência do sistema
-- **Cursor Customizado** — Cursor minimalista com círculo de hover (desktop)
 - **Command Palette** — Navegação rápida com `Cmd+K` / `Ctrl+K`
 - **Scroll to Top** — Botão flutuante para voltar ao topo
 - **Scroll Progress Bar** — Indicador de progresso de leitura
@@ -140,7 +139,6 @@ Portfólio pessoal de desenvolvedor fullstack, showcasing projetos, habilidades 
 │   ├── skeleton.tsx
 │   ├── json-ld.tsx        # Schema de Person
 │   ├── ui/
-│   │   ├── cursor.tsx     # Cursor customizado
 │   │   └── tooltip.tsx   # Tooltip reutilizável
 │   └── sections/
 │       ├── about.tsx
