@@ -5,6 +5,8 @@
   "devCommand": "npx serve public",
   "framework": null,
   "rewrites": [
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/", "destination": "/en/index.html" },
     { "source": "/en/(.*)", "destination": "/en/$1" },
     { "source": "/(.*)", "destination": "/$1" }
   ],
