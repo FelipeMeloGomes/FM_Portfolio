@@ -177,3 +177,19 @@ test.describe("Books", () => {
     expect(state.scrollable).toBe(true);
   });
 });
+
+test.describe("Contact", () => {
+  test("usa email real e links corretos", async ({ page }) => {
+    await page.goto("/pt");
+    const contact = page.locator("section#contact");
+    await expect(contact.locator("h2")).toContainText(
+      "Vamos construir algo que funcione"
+    );
+    await expect(
+      contact.locator("a[href='mailto:felipemelog@gmail.com']")
+    ).toBeVisible();
+    await expect(
+      contact.locator("a[href='https://www.linkedin.com/in/felipemelog/']").first()
+    ).toBeVisible();
+  });
+});

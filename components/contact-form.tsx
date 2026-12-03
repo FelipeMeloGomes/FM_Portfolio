@@ -39,40 +39,40 @@ export function ContactForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 w-full max-w-lg mx-auto"
+      className="flex flex-col gap-4 w-full"
     >
       <input
         type="text"
         name="from_name"
         required
         placeholder={t("form.name")}
-        className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-colors"
+        className="contact-field"
       />
       <input
         type="email"
         name="from_email"
         required
         placeholder={t("form.email")}
-        className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-colors"
+        className="contact-field"
       />
       <input
         type="text"
         name="subject"
         required
         placeholder={t("form.subject")}
-        className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-colors"
+        className="contact-field"
       />
       <textarea
         name="message"
         required
         rows={5}
         placeholder={t("form.message")}
-        className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-colors resize-none"
+        className="contact-field contact-field--area"
       />
       <button
         type="submit"
         disabled={status === "loading"}
-        className="flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg bg-accent text-accent-foreground font-medium hover:bg-accent/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="contact-submit"
       >
         {status === "loading" ? (
           <>

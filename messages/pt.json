@@ -112,8 +112,10 @@
     }
   },
   "contact": {
-    "title": "Vamos Conversar",
-    "subtitle": "Estou sempre aberto a novas oportunidades e projetos interessantes. Sinta-se livre para entrar em contato!",
+    "title": "Vamos construir algo que funcione.",
+    "subtitle": "Aberto a oportunidades full-stack e projetos freelance.",
+    "cta": "Falar comigo",
+    "githubCta": "Ver GitHub",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email",
