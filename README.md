@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://felipemelo.dev" target="_blank">
-    <img src="https://img.shields.io/badge/Live-felipemelo.dev-1f4bff?style=flat-square" alt="Live site">
+  <a href="https://fm-portfolio-six.vercel.app/#home" target="_blank">
+    <img src="https://img.shields.io/badge/Live-fm--portfolio--six.vercel.app-1f4bff?style=flat-square" alt="Live site">
   </a>
   <a href="https://github.com/FelipeMelogomes" target="_blank">
     <img src="https://img.shields.io/badge/GitHub-FelipeMelogomes-181717?style=flat-square&logo=github" alt="GitHub">
