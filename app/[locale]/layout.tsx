@@ -4,7 +4,6 @@ import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import { CommandPalette } from "@/components/command-palette";
 import { JsonLd } from "@/components/json-ld";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { ScrollToTopWrapper } from "@/components/scroll-to-top";
@@ -143,7 +142,6 @@ export default async function LocaleLayout({
           <LazyMotion features={domAnimation} strict>
             <NextIntlClientProvider locale={locale} messages={messages}>
               <ScrollProgress />
-              <CommandPalette />
               {children}
             </NextIntlClientProvider>
             <ScrollToTopWrapper />

@@ -29,7 +29,6 @@ Portfólio pessoal de desenvolvedor fullstack, showcasing projetos, habilidades 
 
 ### Experiência do Usuário
 - **Dark/Light Mode** — Toggle manual com detecção de preferência do sistema
-- **Command Palette** — Navegação rápida com `Cmd+K` / `Ctrl+K`
 - **Scroll to Top** — Botão flutuante para voltar ao topo
 - **Scroll Progress Bar** — Indicador de progresso de leitura
 - **Responsivo** — Layout adaptado para mobile, tablet e desktop
@@ -127,7 +126,6 @@ Portfólio pessoal de desenvolvedor fullstack, showcasing projetos, habilidades 
 │   ├── print.css          # Estilos para impressão
 │   └── layout.tsx         # Layout raiz
 ├── components/
-│   ├── command-palette.tsx # Cmd+K navegação
 │   ├── footer.tsx         # Rodapé
 │   ├── navbar.tsx         # Navegação com scroll effects
 │   ├── scroll-progress.tsx

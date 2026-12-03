@@ -127,13 +127,6 @@
     "role": "Full-Stack Developer",
     "builtWith": "Built with Next.js and TypeScript"
   },
-  "commandPalette": {
-    "placeholder": "Search...",
-    "noResults": "No results found",
-    "pressEsc": "Press",
-    "toClose": "to close",
-    "open": "Open quick search"
-  },
   "notFound": {
     "title": "Page not found",
     "message": "The page you're looking for doesn't exist or has been moved.",
