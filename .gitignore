@@ -28,3 +28,6 @@ test-results/
 *.log
 .vercel
 .env*
+
+# Build artifacts (static site)
+.next/
