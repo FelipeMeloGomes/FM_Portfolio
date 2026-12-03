@@ -1,6 +1,7 @@
 "use client";
 
 import { m, useMotionValueEvent, useScroll } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -10,11 +11,11 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "#home", key: "home" },
+  { href: "#projects", key: "projects" },
   { href: "#about", key: "about" },
   { href: "#carreira", key: "career" },
   { href: "#skills", key: "skills" },
   { href: "#certifications", key: "certifications" },
-  { href: "#projects", key: "projects" },
   { href: "#books", key: "books" },
   { href: "#contact", key: "contact" },
 ] as const;
@@ -25,6 +26,7 @@ const PROBE_MARGIN = 8;
 export function Navbar() {
   const t = useTranslations("navbar");
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>(NAV_ITEMS[0].href);
   const { scrollY } = useScroll();
 
@@ -35,12 +37,14 @@ export function Navbar() {
    * MAIOR que ele — senão a seção recém-clicada nunca satisfaz a condição e o
    * item anterior fica marcado.
    *
+   * A ordem de NAV_ITEMS precisa ser a ordem do documento: `computeActive`
+   * guarda o último item cujo topo já passou da linha de probe. O bloco de
+   * stack (#skills) vive dentro de #about, por isso vem logo depois dele.
+   *
    * Só o probe é cacheado (depende do CSS, não do conteúdo). Os offsets das
-   * seções NÃO são: o layout desta página continua mudando depois do mount (o
-   * gate `mounted` troca cada `*Static` pelo `*Content`, e as capas de livro
-   * carregam por rede), então um cache de offsets envelhece e a seção clicada
-   * perde para a seguinte. Ler os 8 retângulos por frame é sempre mais barato
-   * que corrigir o bug.
+   * seções NÃO são: o layout desta página continua mudando depois do mount (as
+   * capas de livro e os retratos chegam por rede), então um cache de offsets
+   * envelhece e a seção clicada perde para a seguinte.
    */
   const probeRef = useRef(0);
 
@@ -86,7 +90,7 @@ export function Navbar() {
     };
     refresh();
     window.addEventListener("resize", refresh);
-    // Outfit e JetBrains Mono chegam por @font-face e podem mudar o CSS.
+    // Archivo e IBM Plex Mono chegam por next/font e podem mudar o CSS.
     void document.fonts.ready.then(refresh, () => {});
 
     return () => {
@@ -94,8 +98,17 @@ export function Navbar() {
     };
   }, [readProbe, computeActive]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 20);
+    setScrolled(latest > 8);
     setActiveHref(computeActive());
   });
 
@@ -105,55 +118,69 @@ export function Navbar() {
   }));
 
   return (
-    <m.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border/50"
-          : "bg-background/0 border-b border-transparent"
-      )}
-    >
-      <div className="container mx-auto max-w-4xl px-4">
-        <nav
-          aria-label={t("mainNav")}
-          className="flex h-16 items-center justify-between"
-        >
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <span>Felipe</span>
-            <span className="text-accent">Melo</span>
+    <>
+      <m.header
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className={cn("site-header", scrolled && "is-scrolled")}
+      >
+        <div className="wrap nav">
+          <Link href="/" className="brand">
+            <span className="brand__name">{t("brand")}</span>
           </Link>
 
-          <div className="flex items-center gap-1">
-            <ul className="hidden md:flex items-center gap-1">
-              {navItems.map((item) => {
-                const isActive = item.href === activeHref;
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={isActive ? "true" : undefined}
-                      className={cn(
-                        "rounded-md px-3 py-2 text-sm transition-colors",
-                        isActive
-                          ? "bg-accent/10 text-accent"
-                          : "text-muted-foreground hover:text-foreground"
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+          <div className="nav__right">
+            <nav className="nav__links" aria-label={t("mainNav")}>
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={
+                    item.href === activeHref ? "true" : undefined
+                  }
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
 
             <LanguageToggle />
             <ThemeToggle />
+
+            <button
+              type="button"
+              className="icon-btn menu-btn"
+              aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
+              aria-expanded={menuOpen}
+              aria-controls="mobileNav"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
           </div>
-        </nav>
-      </div>
-    </m.header>
+        </div>
+      </m.header>
+
+      <nav
+        className="mobile-nav"
+        id="mobileNav"
+        data-open={menuOpen}
+        aria-label={t("mobileNav")}
+        aria-hidden={!menuOpen}
+      >
+        {navItems.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={() => setMenuOpen(false)}
+          >
+            {item.label}
+            <span aria-hidden="true">↗</span>
+          </Link>
+        ))}
+      </nav>
+    </>
   );
 }

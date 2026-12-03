@@ -1,14 +1,19 @@
 {
   "navbar": {
+    "brand": "Felipe Melo Gomes",
     "home": "Home",
     "about": "Sobre",
     "career": "Carreira",
-    "skills": "Skills",
+    "skills": "Stack",
     "certifications": "Certificações",
     "projects": "Projetos",
     "books": "Livros",
     "contact": "Contato",
-    "mainNav": "Navegação principal"
+    "mainNav": "Navegação principal",
+    "mobileNav": "Menu de navegação",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "skipToContent": "Pular para o conteúdo"
   },
   "hero": {
     "greeting": "Olá, eu sou",
@@ -108,7 +113,8 @@
     "copyright": "Feito",
     "by": "por Felipe Melo",
     "rights": "Todos os direitos reservados",
-    "role": "Desenvolvedor Fullstack"
+    "role": "Desenvolvedor Full-Stack",
+    "builtWith": "Feito com Next.js e TypeScript"
   },
   "commandPalette": {
     "placeholder": "Buscar...",

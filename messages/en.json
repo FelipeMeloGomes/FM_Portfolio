@@ -1,14 +1,19 @@
 {
   "navbar": {
+    "brand": "Felipe Melo Gomes",
     "home": "Home",
     "about": "About",
     "career": "Career",
-    "skills": "Skills",
+    "skills": "Stack",
     "certifications": "Certifications",
     "projects": "Projects",
     "books": "Books",
     "contact": "Contact",
-    "mainNav": "Main navigation"
+    "mainNav": "Main navigation",
+    "mobileNav": "Navigation menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content"
   },
   "hero": {
     "greeting": "Hi, I'm",
@@ -108,7 +113,8 @@
     "copyright": "Built",
     "by": "by Felipe Melo",
     "rights": "All rights reserved",
-    "role": "Fullstack Developer"
+    "role": "Full-Stack Developer",
+    "builtWith": "Built with Next.js and TypeScript"
   },
   "commandPalette": {
     "placeholder": "Search...",

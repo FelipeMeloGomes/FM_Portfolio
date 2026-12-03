@@ -6,7 +6,7 @@ test.describe("Navbar", () => {
   });
 
   test("deve estar visivel", async ({ page }) => {
-    await expect(page.locator("nav")).toBeVisible();
+    await expect(page.locator("header.site-header")).toBeVisible();
   });
 
   test("deve ter toggle de tema", async ({ page }) => {
@@ -59,7 +59,7 @@ test.describe("Navbar", () => {
       "projects",
       "books",
     ]) {
-      await page.locator(`nav a[href="#${section}"]`).click();
+      await page.locator(`nav.nav__links a[href="#${section}"]`).click();
       await expect(active(page)).toHaveCount(1);
       await expect(active(page)).toHaveAttribute("href", `#${section}`);
     }

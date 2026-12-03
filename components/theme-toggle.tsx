@@ -1,49 +1,34 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { setTheme, theme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  if (!mounted) {
-    return (
-      <button
-        type="button"
-        aria-label="Alternar tema"
-        className="p-2 rounded-md hover:bg-muted transition-colors"
-      >
-        <Sun className="h-5 w-5" />
-      </button>
-    );
-  }
-
-  const isDark = theme === "dark";
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <m.button
+    <button
       type="button"
-      className="p-2 rounded-md hover:bg-muted transition-colors"
+      className="icon-btn"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label="Alternar tema"
-      animate={{ rotate: isDark ? 180 : 0 }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
+      aria-label={
+        mounted
+          ? isDark
+            ? "Ativar tema claro"
+            : "Ativar tema escuro"
+          : "Alternar tema"
+      }
     >
-      <m.div
-        initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.2 }}
-      >
-        {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-      </m.div>
-    </m.button>
+      <Sun className="icon-sun" />
+      <Moon className="icon-moon" />
+    </button>
   );
 }

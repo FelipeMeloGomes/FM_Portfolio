@@ -1,6 +1,5 @@
 "use client";
 
-import { m } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 
@@ -20,30 +19,14 @@ export function LanguageToggle() {
     <button
       type="button"
       onClick={toggleLocale}
-      className="flex items-center gap-1 px-2 py-1.5 text-sm rounded-md hover:bg-muted transition-colors"
+      className="locale"
       aria-label={
         locale === "pt" ? "Switch to English" : "Mudar para Português"
       }
     >
-      <m.span
-        key="pt"
-        initial={{ opacity: 0, y: -5 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
-        className={locale === "pt" ? "font-semibold" : "text-muted-foreground"}
-      >
-        PT
-      </m.span>
-      <span className="text-muted-foreground">|</span>
-      <m.span
-        key="en"
-        initial={{ opacity: 0, y: 5 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
-        className={locale === "en" ? "font-semibold" : "text-muted-foreground"}
-      >
-        EN
-      </m.span>
+      <span className={locale === "pt" ? "is-active" : ""}>PT</span>
+      <span aria-hidden="true"> / </span>
+      <span className={locale === "en" ? "is-active" : ""}>EN</span>
     </button>
   );
 }

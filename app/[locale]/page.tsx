@@ -11,7 +11,6 @@ import {
   SkeletonCard,
   SkeletonCertCard,
 } from "@/components/skeleton";
-import { Stats } from "@/components/stats";
 
 const Books = dynamic(
   () => import("@/components/sections/books").then((mod) => mod.Books),
@@ -113,12 +112,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Stats />
+        <Projects />
         <About />
         <Timeline />
         <Skills />
         <Certifications />
-        <Projects />
         <Books />
         <Contact />
       </main>
