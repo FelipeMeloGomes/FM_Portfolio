@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { About } from "@/components/sections/about";
+import { Career } from "@/components/sections/career";
 import { Hero } from "@/components/sections/hero";
 import {
   SkeletonBookCard,
@@ -84,27 +85,6 @@ const Contact = dynamic(
   }
 );
 
-const Timeline = dynamic(
-  () => import("@/components/sections/timeline").then((mod) => mod.Timeline),
-  {
-    loading: () => (
-      <div className="py-20">
-        <div className="container mx-auto max-w-4xl px-4">
-          <div className="h-8 w-48 mx-auto mb-12 bg-muted animate-pulse rounded" />
-          <div className="space-y-4">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div
-                key={`timeline-skeleton-${String.fromCharCode(97 + i)}`}
-                className="h-24 bg-muted animate-pulse rounded-lg"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    ),
-  }
-);
-
 export default function Home() {
   return (
     <>
@@ -113,7 +93,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <About />
-        <Timeline />
+        <Career />
         <Certifications />
         <Books />
         <Contact />

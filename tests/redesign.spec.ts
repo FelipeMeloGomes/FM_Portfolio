@@ -109,3 +109,18 @@ test.describe("About and stack", () => {
     await expect(stack.locator("li")).toHaveCount(12);
   });
 });
+
+test.describe("Career", () => {
+  test("lista as quatro etapas reais", async ({ page }) => {
+    await page.goto("/pt");
+    const items = page.locator("#carreira .career__item");
+    await expect(items).toHaveCount(4);
+    await expect(items.nth(0)).toContainText("Desenvolvedor Full-Stack Júnior");
+    await expect(items.nth(1)).toContainText(
+      "Pós-graduação em Desenvolvimento Fullstack"
+    );
+    await expect(items.nth(3)).toContainText(
+      "Tecnólogo em Análise e Desenvolvimento de Sistemas"
+    );
+  });
+});
