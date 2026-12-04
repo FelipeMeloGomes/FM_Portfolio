@@ -31,7 +31,7 @@ Personal portfolio built as a **static HTML/CSS/JS site** — zero build, zero d
 
 ### Features
 
-- **Zero-dependency static site** — just HTML, CSS, and vanilla JS (~60 KB each page)
+- **Zero-dependency static site** — HTML pages share one stylesheet and one behavior script, no build step
 - **Internationalization** — Portuguese (PT-BR) and English with in-browser switching
 - **Dark/Light theme** — persisted in `localStorage`, respects system preference
 - **Editorial design** — Archivo variable font (`wdth` 75–125%), IBM Plex Mono
@@ -67,16 +67,26 @@ Personal portfolio built as a **static HTML/CSS/JS site** — zero build, zero d
 ```
 FM_Portfolio/
 ├── public/
-│   ├── index.html          # PT-BR version
-│   ├── en/index.html       # English version
-│   ├── vercel.json         # Vercel static config
+│   ├── index.html          # PT-BR version (HTML only)
+│   ├── en/index.html       # English version (HTML only)
 │   └── assets/
+│       ├── css/
+│       │   └── styles.css       # shared stylesheet for both pages
+│       ├── js/
+│       │   ├── theme-init.js    # theme bootstrap (loaded in <head>)
+│       │   └── main.js          # shared behavior for both pages
 │       ├── img/
 │       │   ├── logo.webp
-│       │   ├── perfil.jpg
-│       │   └── projects/
-│       │       ├── FM-Blog.webp
-│       │       └── FM-Shop.webp
+│       │   ├── perfil.webp
+│       │   ├── projects/
+│       │   │   ├── FM-Blog.webp
+│       │   │   └── FM-Shop.webp
+│       │   └── books/             # 5 local book covers (.webp)
+│       │       ├── entendendo-algoritmos.webp
+│       │       ├── introducao-a-linguagem-sql.webp
+│       │       ├── estruturas-de-dados-e-algoritmos-com-javascript.webp
+│       │       ├── arquitetura-limpa.webp
+│       │       └── codigo-limpo.webp
 │       ├── certifications/ # 12 certificate images (.webp)
 │       └── curriculo/
 │           └── FelipeMeloGomesDesenvolvedorFullStack.pdf
