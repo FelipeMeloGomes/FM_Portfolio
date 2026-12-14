@@ -69,12 +69,14 @@
   function showCert(row) {
     const index = Number(row.dataset.index);
     certImages.forEach((img, i) => img.classList.toggle("is-active", i === index));
-    certCaption.textContent = `${row.dataset.title}, ${row.dataset.year}`;
+    if (certCaption) certCaption.textContent = `${row.dataset.title}, ${row.dataset.year}`;
   }
   certRows.forEach((row) => {
     row.addEventListener("mouseenter", () => showCert(row));
     row.addEventListener("focus", () => showCert(row));
   });
+
+
 
   // Section reveals
   const revealTargets = [];
