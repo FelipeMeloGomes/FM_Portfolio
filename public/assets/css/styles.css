@@ -592,15 +592,14 @@
     border-top: 1px solid var(--line);
   }
   .work__main h3 {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
     font-family: var(--display);
     font-size: clamp(1.5rem, 2.7vw, 2rem);
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1.1;
-    transition: color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
   }
   .work__main h3 svg {
     width: 13px;
@@ -608,25 +607,59 @@
     color: var(--muted);
     transition: color 0.2s ease, transform 0.2s ease;
   }
-  .work__row:hover .work__main h3 { color: var(--blue); }
-  .work__row:hover .work__main h3 svg { color: var(--blue); transform: translate(2px, -2px); }
+  .work__main-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    max-width: 48ch;
+  }
+  .work__main-link:hover h3,
+  .work__main-link:focus-visible h3 {
+    color: var(--blue);
+  }
+  .work__main-link:hover h3 svg,
+  .work__main-link:focus-visible h3 svg {
+    color: var(--blue);
+    transform: translate(2px, -2px);
+  }
   .work__main p {
     margin-top: 8px;
-    max-width: 48ch;
     color: var(--ink-soft);
     font-size: 0.95rem;
     line-height: 1.65;
+  }
+  .work__main-link p {
+    max-width: 48ch;
   }
   .work__stack {
     margin-top: 10px;
     color: var(--muted);
     font-size: 12.5px;
   }
+  .work__code {
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .work__code a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+  .work__code a:hover,
+  .work__code a:focus-visible {
+    color: var(--blue);
+  }
   .work__media {
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border: 1px solid var(--line-strong);
     background: var(--surface);
+  }
+  .work__media a {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .work__media img {
     width: 100%;
@@ -636,7 +669,12 @@
     transform: scale(1.01);
     transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
   }
-  .work__row:hover .work__media img { transform: scale(1.04); filter: grayscale(0); }
+  .work__row:hover .work__media img,
+  .work__media a:hover img,
+  .work__media a:focus-visible img {
+    transform: scale(1.04);
+    filter: grayscale(0);
+  }
 
   /* About */
   .about__grid {
