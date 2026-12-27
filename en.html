@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Felipe Melo Gomes | Portfolio</title>
+    <meta name="description" content="Portfolio of Felipe Melo Gomes, full-stack developer." />
+    <script>
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem("theme"); } catch (error) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/webp" href="/assets/img/logo.webp" />
+    <link rel="apple-touch-icon" href="/assets/img/logo.webp" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Felipe Melo Gomes","url":"https://felipemelo.dev","image":"/assets/img/perfil.webp","jobTitle":"Full-Stack Developer","description":"Full-Stack Developer specializing in React, Next.js, TypeScript, PHP and Laravel. Building scalable web solutions with clean code and best practices.","email":"mailto:felipemelog@gmail.com","sameAs":["https://github.com/FelipeMeloGomes","https://www.linkedin.com/in/felipemelog/"],"knowsAbout":["React","Next.js","TypeScript","JavaScript","PHP","Laravel","PostgreSQL","MySQL","Docker","Git","REST APIs"]}</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>window.__PORTFOLIO_LOCALE__ = "en";</script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

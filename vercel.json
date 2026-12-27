@@ -1,14 +1,11 @@
 {
   "version": 2,
-  "buildCommand": "echo 'Static site - no build needed'",
-  "outputDirectory": "public",
-  "devCommand": "npx serve public",
-  "framework": null,
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
   "rewrites": [
-    { "source": "/en", "destination": "/en/index.html" },
-    { "source": "/en/", "destination": "/en/index.html" },
-    { "source": "/en/(.*)", "destination": "/en/$1" },
-    { "source": "/(.*)", "destination": "/$1" }
+    { "source": "/en", "destination": "/en.html" },
+    { "source": "/en/", "destination": "/en.html" }
   ],
   "headers": [
     {

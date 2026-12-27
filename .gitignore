@@ -1,33 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+
+# Vite
+*.local
+
+# Bun
+bun.lockb
+
 # OS
 .DS_Store
+Thumbs.db
 
-# Editor
+# IDE
 .vscode/
 .idea/
 
-# Local env
-.env
-.env.local
-.env.*.local
-
-# Vercel
-.vercel
-
-# Mockup reference (not deployed)
-mockups/
-
-# Dev tooling
-.superpowers/
-.superpowers-baseline.txt
-
-# Test artifacts (if any)
-playwright-report/
-test-results/
-
 # Logs
 *.log
-.vercel
-.env*
 
-# Build artifacts (static site)
+# Next/Vercel leftovers
 .next/
+.vercel/
+
+# temp
+temp-vite/
+tmp_pt.html
+tmp_en.html
+
+# TypeScript build info
+*.tsbuildinfo
+
