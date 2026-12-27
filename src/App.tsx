@@ -3,6 +3,7 @@ import { en } from "@/content/en";
 import { pt } from "@/content/pt";
 import { getLocale } from "@/lib/site";
 import { useReveal } from "@/hooks/use-reveal";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
@@ -15,6 +16,7 @@ import { SiteFooter } from "@/components/site-footer";
 export function App() {
   const locale = getLocale();
   const content = locale === "en" ? en : pt;
+  const scrollTo = useSmoothScroll();
   useReveal();
 
   useEffect(() => {
@@ -24,11 +26,23 @@ export function App() {
     if (meta) meta.setAttribute("content", content.meta.description);
   }, [content]);
 
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const id = window.setTimeout(() => scrollTo(hash), 60);
+    return () => window.clearTimeout(id);
+  }, [scrollTo]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
         href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          scrollTo("#main");
+          window.history.pushState(null, "", "#main");
+        }}
       >
         {content.nav.skip}
       </a>

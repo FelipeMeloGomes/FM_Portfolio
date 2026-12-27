@@ -77,6 +77,9 @@
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     margin: 0;
@@ -165,19 +168,11 @@
   animation: line-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 
-/* Hero grid squares */
-@keyframes square-glow {
-  0%, 100% { opacity: 0; }
-  18% { opacity: 1; }
-  45% { opacity: 0.85; }
-  70% { opacity: 0; }
-}
+/* Hero grid squares (animated via Motion) */
 .hero-square {
   position: absolute;
   border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
   background: color-mix(in srgb, var(--primary) 7%, transparent);
-  opacity: 0;
-  animation: square-glow var(--sq-duration, 7s) ease-in-out var(--sq-delay, 0s) infinite;
   will-change: opacity;
 }
 [data-theme="dark"] .hero-square {
@@ -199,8 +194,6 @@
     animation: none !important;
     transform: none !important;
   }
-  .hero-square {
-    animation: none !important;
-    opacity: 0 !important;
-  }
 }
+
+

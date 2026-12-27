@@ -178,6 +178,7 @@ export const en: Content = {
   },
   footer: {
     role: "Full-stack Developer",
-    builtWith: "Built with HTML, CSS and JavaScript",
+    builtWith: "Built with React, TypeScript, and shadcn/ui",
   },
 };
+

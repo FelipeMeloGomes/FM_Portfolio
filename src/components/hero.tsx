@@ -1,13 +1,23 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { Button } from "@/components/ui/button";
 import { HeroBackground } from "@/components/hero-background";
+import { TypewriterName } from "@/components/typewriter-name";
 
 type Props = { content: Content };
 
 export function Hero({ content }: Props) {
   const { hero } = content;
+  const scrollTo = useSmoothScroll();
+
+  const handleAnchor = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!href.startsWith("#")) return;
+    event.preventDefault();
+    scrollTo(href);
+    window.history.pushState(null, "", href);
+  };
 
   return (
     <section id="home" aria-labelledby="heroName" className="relative overflow-hidden border-b border-border">
@@ -25,7 +35,7 @@ export function Hero({ content }: Props) {
                 id="heroName"
                 className="max-w-4xl text-[clamp(2.2rem,8vw,4.75rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-foreground"
               >
-                {hero.name}
+                <TypewriterName text={hero.name} />
               </h1>
               <p className="mt-5 font-mono text-sm text-muted-foreground sm:text-[0.94rem]">
                 <span className="mr-2 text-primary" aria-hidden="true">/</span>
@@ -43,10 +53,10 @@ export function Hero({ content }: Props) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild>
-                <a href="#work">{hero.ctaPrimary}</a>
+                <a href="#work" onClick={handleAnchor("#work")}>{hero.ctaPrimary}</a>
               </Button>
               <Button asChild variant="outline">
-                <a href="#contact">{hero.ctaSecondary}</a>
+                <a href="#contact" onClick={handleAnchor("#contact")}>{hero.ctaSecondary}</a>
               </Button>
               <Button asChild variant="ghost" className="text-muted-foreground">
                 <a href={getAssetPath(hero.cvHref)} target="_blank" rel="noopener noreferrer">

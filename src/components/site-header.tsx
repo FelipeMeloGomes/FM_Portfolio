@@ -3,6 +3,7 @@ import { Menu, Moon, Sun } from "lucide-react";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
 import { useTheme } from "@/hooks/use-theme";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -13,6 +14,7 @@ export function SiteHeader({ content }: Props) {
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const scrollTo = useSmoothScroll();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -23,6 +25,14 @@ export function SiteHeader({ content }: Props) {
 
   const isDark = theme === "dark";
 
+  const handleNavClick = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!href.startsWith("#")) return;
+    event.preventDefault();
+    scrollTo(href);
+    setOpen(false);
+    window.history.pushState(null, "", href);
+  };
+
   return (
     <header
       className={[
@@ -31,7 +41,12 @@ export function SiteHeader({ content }: Props) {
       ].join(" ")}
     >
       <div className="container-page flex h-[4.25rem] items-center justify-between gap-6">
-        <a className="inline-flex min-w-0 items-center gap-3" href="#home" aria-label={content.nav.brandAria}>
+        <a
+          className="inline-flex min-w-0 items-center gap-3"
+          href="#home"
+          aria-label={content.nav.brandAria}
+          onClick={handleNavClick("#home")}
+        >
           <img
             src={getAssetPath("assets/img/logo.webp")}
             alt=""
@@ -50,6 +65,7 @@ export function SiteHeader({ content }: Props) {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={handleNavClick(link.href)}
                 className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
               >
                 {link.label}
@@ -94,7 +110,7 @@ export function SiteHeader({ content }: Props) {
                     <a
                       key={link.href}
                       href={link.href}
-                      onClick={() => setOpen(false)}
+                      onClick={handleNavClick(link.href)}
                       className="rounded-md px-2 py-3 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
                       {link.label}

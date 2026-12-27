@@ -300,8 +300,9 @@ export const pt: Content = {
   },
   footer: {
     role: "Desenvolvedor full-stack",
-    builtWith: "Feito com HTML, CSS e JavaScript",
+    builtWith: "Feito com React, TypeScript e shadcn/ui",
   },
 };
+
 
 
