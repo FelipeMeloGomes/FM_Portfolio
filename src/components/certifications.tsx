@@ -1,13 +1,19 @@
 import { useState } from "react";
-import { ArrowUpRight, Maximize2, X } from "lucide-react";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -42,57 +48,73 @@ export function Certifications({ content }: Props) {
           </p>
         </header>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {certifications.items.map((item, index) => (
-            <article
-              key={`${item.title}-${item.year}-${index}`}
-              className="reveal h-full"
-              style={{ ["--reveal-delay" as string]: `${(index % 4) * 70}ms` }}
-            >
-              <Card className="group flex h-full flex-col overflow-hidden border-border/70 bg-card/60 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-sm">
-                <CardContent className="p-3 pb-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(index)}
-                    aria-label={item.title}
-                    className="relative block w-full overflow-hidden rounded-lg border border-border/70 bg-white"
-                  >
-                    <img
-                      src={getAssetPath(item.image)}
-                      alt={item.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/3] w-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute bottom-2 right-2 grid size-7 place-items-center rounded-md border border-border bg-background/90 text-muted-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
-                      <Maximize2 className="size-3.5" aria-hidden="true" />
-                    </span>
-                  </button>
-                </CardContent>
+        <div className="reveal mt-12">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: false,
+            }}
+            className="w-full"
+            aria-label={certifications.title}
+          >
+            <CarouselContent className="-ml-4">
+              {certifications.items.map((item, index) => (
+                <CarouselItem
+                  key={`${item.title}-${item.year}-${index}`}
+                  className="pl-4 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+                >
+                  <article className="h-full">
+                    <Card className="group flex h-full flex-col overflow-hidden border-border/70 bg-card/60 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-sm">
+                      <CardContent className="p-3 pb-0">
+                        <button
+                          type="button"
+                          onClick={() => setSelected(index)}
+                          aria-label={item.title}
+                          className="relative block w-full overflow-hidden rounded-lg border border-border/70 bg-white"
+                        >
+                          <img
+                            src={getAssetPath(item.image)}
+                            alt={item.title}
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-[4/3] w-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                          <span className="absolute bottom-2 right-2 grid size-7 place-items-center rounded-md border border-border bg-background/90 text-muted-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
+                            <Maximize2 className="size-3.5" aria-hidden="true" />
+                          </span>
+                        </button>
+                      </CardContent>
 
-                <CardHeader className="gap-2 p-4 pb-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge
-                      variant="secondary"
-                      className="min-w-0 rounded-md px-2 py-0.5 font-normal text-muted-foreground"
-                    >
-                      <span className="truncate">{item.issuer}</span>
-                    </Badge>
-                    <span className="shrink-0 font-mono text-xs text-muted-foreground">{item.year}</span>
-                  </div>
-                  <CardTitle className="text-[0.95rem] font-semibold leading-snug tracking-[-0.01em] text-foreground">
-                    <button
-                      type="button"
-                      onClick={() => setSelected(index)}
-                      className="text-left transition-colors duration-200 hover:text-primary"
-                    >
-                      {item.title}
-                    </button>
-                  </CardTitle>
-                </CardHeader>
-              </Card>
-            </article>
-          ))}
+                      <CardHeader className="gap-2 p-4 pb-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge
+                            variant="secondary"
+                            className="min-w-0 rounded-md px-2 py-0.5 font-normal text-muted-foreground"
+                          >
+                            <span className="truncate">{item.issuer}</span>
+                          </Badge>
+                          <span className="shrink-0 font-mono text-xs text-muted-foreground">{item.year}</span>
+                        </div>
+                        <CardTitle className="text-[0.95rem] font-semibold leading-snug tracking-[-0.01em] text-foreground">
+                          <button
+                            type="button"
+                            onClick={() => setSelected(index)}
+                            className="text-left transition-colors duration-200 hover:text-primary"
+                          >
+                            {item.title}
+                          </button>
+                        </CardTitle>
+                      </CardHeader>
+                    </Card>
+                  </article>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="mt-6 flex items-center justify-end gap-2">
+              <CarouselPrevious className="static translate-y-0" />
+              <CarouselNext className="static translate-y-0" />
+            </div>
+          </Carousel>
         </div>
       </div>
 
@@ -116,12 +138,6 @@ export function Certifications({ content }: Props) {
               </div>
 
               <DialogFooter>
-                <DialogClose asChild>
-                  <Button variant="outline" size="sm">
-                    <X data-icon="inline-start" aria-hidden="true" />
-                    <span className="sr-only">Close</span>
-                  </Button>
-                </DialogClose>
                 <Button asChild size="sm">
                   <a href={LINKEDIN_CERTIFICATIONS} target="_blank" rel="noopener noreferrer">
                     <span className="max-w-[16rem] truncate">{activeItem.title}</span>
