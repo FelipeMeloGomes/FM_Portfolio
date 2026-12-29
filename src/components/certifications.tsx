@@ -1,26 +1,38 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Maximize2, X } from "lucide-react";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
-import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 type Props = { content: Content };
 
+const LINKEDIN_CERTIFICATIONS = "https://www.linkedin.com/in/felipemelog/details/certifications/";
+
 export function Certifications({ content }: Props) {
   const { certifications } = content;
-  const [active, setActive] = useState(0);
-  const activeItem = certifications.items[active] ?? certifications.items[0];
+  const [selected, setSelected] = useState<number | null>(null);
+  const activeItem = selected === null ? null : certifications.items[selected] ?? null;
 
   return (
-    <section id={certifications.id} aria-labelledby="certTitle" className="border-b border-border py-20 sm:py-24">
-      <div className="container-page">
+    <section id={certifications.id} aria-labelledby="certTitle" className="scroll-mt-16 border-b border-border py-16 md:py-24">
+      <div className="margens">
         <header className="reveal grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-end md:gap-10">
           <div>
             <p className="section-label">04 / {certifications.title}</p>
             <h2
               id="certTitle"
-              className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl"
+              className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl"
             >
               {certifications.title}
             </h2>
@@ -30,72 +42,97 @@ export function Certifications({ content }: Props) {
           </p>
         </header>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-14">
-          <figure className="reveal lg:sticky lg:top-24" aria-hidden="true">
-            <Card className="overflow-hidden border-border/80 bg-card shadow-none">
-              <CardContent className="p-2">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-                  {certifications.items.map((item, index) => (
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {certifications.items.map((item, index) => (
+            <article
+              key={`${item.title}-${item.year}-${index}`}
+              className="reveal h-full"
+              style={{ ["--reveal-delay" as string]: `${(index % 4) * 70}ms` }}
+            >
+              <Card className="group flex h-full flex-col overflow-hidden border-border/70 bg-card/60 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-sm">
+                <CardContent className="p-3 pb-0">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(index)}
+                    aria-label={item.title}
+                    className="relative block w-full overflow-hidden rounded-lg border border-border/70 bg-white"
+                  >
                     <img
-                      key={item.image}
                       src={getAssetPath(item.image)}
-                      alt=""
+                      alt={item.title}
                       loading="lazy"
                       decoding="async"
-                      className={[
-                        "absolute inset-0 h-full w-full object-contain bg-white p-2 transition-opacity duration-300",
-                        index === active ? "opacity-100" : "opacity-0",
-                      ].join(" ")}
+                      className="aspect-[4/3] w-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-            <figcaption className="mt-3 text-sm text-muted-foreground">
-              <span className="font-medium text-foreground/85">{activeItem.title}</span>
-              <span className="text-muted-foreground">, {activeItem.year}</span>
-            </figcaption>
-          </figure>
+                    <span className="absolute bottom-2 right-2 grid size-7 place-items-center rounded-md border border-border bg-background/90 text-muted-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
+                      <Maximize2 className="size-3.5" aria-hidden="true" />
+                    </span>
+                  </button>
+                </CardContent>
 
-          <ul className="reveal border-t border-border" style={{ ["--reveal-delay" as string]: "80ms" }}>
-            {certifications.items.map((item, index) => (
-              <li key={`${item.title}-${item.year}-${index}`} className="border-b border-border">
-                <a
-                  href="https://www.linkedin.com/in/felipemelog/details/certifications/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseEnter={() => setActive(index)}
-                  onFocus={() => setActive(index)}
-                  className="group grid min-h-[3.75rem] grid-cols-[minmax(0,1fr)_3.5rem_1rem] items-center gap-4 py-3 transition-colors duration-200"
-                >
-                  <span className="min-w-0">
-                    <span
-                      className={[
-                        "block truncate text-[0.95rem] font-medium transition-colors duration-200",
-                        index === active ? "text-primary" : "text-foreground group-hover:text-primary",
-                      ].join(" ")}
+                <CardHeader className="gap-2 p-4 pb-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge
+                      variant="secondary"
+                      className="min-w-0 rounded-md px-2 py-0.5 font-normal text-muted-foreground"
+                    >
+                      <span className="truncate">{item.issuer}</span>
+                    </Badge>
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground">{item.year}</span>
+                  </div>
+                  <CardTitle className="text-[0.95rem] font-semibold leading-snug tracking-[-0.01em] text-foreground">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(index)}
+                      className="text-left transition-colors duration-200 hover:text-primary"
                     >
                       {item.title}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">{item.issuer}</span>
-                  </span>
-                  <span className="text-right font-mono text-xs text-muted-foreground">{item.year}</span>
-                  <ArrowUpRight
-                    className={[
-                      "size-3.5 justify-self-end transition-all duration-200",
-                      index === active
-                        ? "-translate-y-0.5 translate-x-0.5 text-primary"
-                        : "text-muted-foreground/60 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary",
-                    ].join(" ")}
-                    aria-hidden="true"
-                  />
-                </a>
-                {index === certifications.items.length - 1 ? null : <Separator className="hidden" />}
-              </li>
-            ))}
-          </ul>
+                    </button>
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+            </article>
+          ))}
         </div>
       </div>
+
+      <Dialog open={activeItem !== null} onOpenChange={(open) => !open && setSelected(null)}>
+        <DialogContent className="sm:max-w-2xl">
+          {activeItem ? (
+            <>
+              <DialogHeader>
+                <DialogTitle>{activeItem.title}</DialogTitle>
+                <DialogDescription>
+                  {activeItem.issuer} · {activeItem.year}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="overflow-hidden rounded-lg border border-border/70 bg-white">
+                <img
+                  src={getAssetPath(activeItem.image)}
+                  alt={activeItem.title}
+                  className="aspect-[4/3] w-full object-contain p-4 sm:p-6"
+                />
+              </div>
+
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button variant="outline" size="sm">
+                    <X data-icon="inline-start" aria-hidden="true" />
+                    <span className="sr-only">Close</span>
+                  </Button>
+                </DialogClose>
+                <Button asChild size="sm">
+                  <a href={LINKEDIN_CERTIFICATIONS} target="_blank" rel="noopener noreferrer">
+                    <span className="max-w-[16rem] truncate">{activeItem.title}</span>
+                    <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
+                  </a>
+                </Button>
+              </DialogFooter>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

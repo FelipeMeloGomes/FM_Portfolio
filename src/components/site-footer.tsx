@@ -6,8 +6,8 @@ type Props = { content: Content };
 export function SiteFooter({ content }: Props) {
   const year = new Date().getFullYear();
   return (
-    <footer className="pb-10">
-      <div className="container-page">
+    <footer className="pb-8">
+      <div className="margens">
         <Separator className="mb-6" />
         <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>

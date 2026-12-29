@@ -1,20 +1,31 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import type { Content } from "@/content/pt";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
 type Props = { content: Content };
 
 export function Career({ content }: Props) {
   const { career } = content;
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.8", "end 0.6"],
+  });
+  const railScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id={career.id} aria-labelledby="careerTitle" className="border-b border-border py-20 sm:py-24">
-      <div className="container-page">
+    <section id={career.id} aria-labelledby="careerTitle" className="scroll-mt-16 border-b border-border py-16 md:py-24">
+      <div className="margens">
         <header className="reveal grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-end md:gap-10">
           <div>
             <p className="section-label">03 / {career.title}</p>
             <h2
               id="careerTitle"
-              className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl"
+              className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl"
             >
               {career.title}
             </h2>
@@ -22,38 +33,48 @@ export function Career({ content }: Props) {
           <p className="max-w-md text-sm leading-7 text-muted-foreground sm:text-[0.95rem]">{career.lead}</p>
         </header>
 
-        <ol className="mt-12 sm:border-t sm:border-border">
-          {career.items.map((item, index) => (
-            <li
-              key={`${item.year}-${item.role}-${item.org}`}
-              className="reveal relative grid gap-2 pb-8 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-0 sm:border-b sm:border-border sm:pb-0 sm:last:border-b-0"
-              style={{ ["--reveal-delay" as string]: `${index * 70}ms` }}
-            >
-              <Separator orientation="vertical" className="absolute left-0 top-0 h-full sm:hidden" />
+        <div ref={timelineRef} className="relative mt-12">
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-3 left-[4px] top-3 w-px">
+            <Separator orientation="vertical" className="h-full" />
+            {reduceMotion ? null : (
+              <motion.div className="career-rail-fill absolute inset-0" style={{ scaleY: railScale }} />
+            )}
+          </div>
 
-              <div className="relative pl-6 sm:py-8 sm:pl-0 sm:pr-8">
-                <p className="pt-0.5 font-mono text-xs tracking-[0.01em] text-muted-foreground">{item.year}</p>
+          <ol className="flex flex-col gap-6">
+            {career.items.map((item, index) => (
+              <li
+                key={`${item.year}-${item.role}-${item.org}`}
+                className="career-item reveal career-reveal relative pl-8"
+                style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}
+              >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[2.5px] top-[0.35rem] z-10 size-[5px] rounded-[1px] bg-primary sm:hidden"
+                  className="career-node absolute left-0 top-6 size-[9px] rounded-[2px] border border-primary bg-background"
                 />
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-[2.5px] top-[2.15rem] z-10 hidden size-[5px] rounded-[1px] bg-primary sm:block"
-                />
-                <Separator orientation="vertical" className="absolute right-0 top-0 hidden h-full sm:block" />
-              </div>
-
-              <div className="max-w-3xl pl-6 sm:py-8 sm:pl-10">
-                <h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground sm:text-[1.2rem]">
-                  {item.role}
-                </h3>
-                <p className="mt-1.5 text-sm text-foreground/75">{item.org}</p>
-                <p className="mt-3 text-[0.94rem] leading-7 text-muted-foreground">{item.desc}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+                <Card className="career-card">
+                  <CardHeader className="gap-3 p-5 pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                    <div className="flex flex-col gap-1.5">
+                      <CardTitle className="text-lg font-semibold tracking-[-0.02em] text-foreground sm:text-[1.2rem]">
+                        {item.role}
+                      </CardTitle>
+                      <CardDescription className="text-sm text-foreground/75">{item.org}</CardDescription>
+                    </div>
+                    <Badge
+                      variant="outline"
+                      className="w-fit shrink-0 font-mono text-xs font-normal text-muted-foreground"
+                    >
+                      {item.year}
+                    </Badge>
+                  </CardHeader>
+                  <CardContent className="p-5 pt-4">
+                    <p className="text-[0.94rem] leading-7 text-muted-foreground">{item.desc}</p>
+                  </CardContent>
+                </Card>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

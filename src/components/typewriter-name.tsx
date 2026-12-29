@@ -4,12 +4,13 @@ import { motion, useReducedMotion } from "motion/react";
 type Props = {
   text: string;
   className?: string;
+  animate?: boolean;
 };
 
-export function TypewriterName({ text, className }: Props) {
+export function TypewriterName({ text, className, animate = true }: Props) {
   const reduceMotion = useReducedMotion();
 
-  if (reduceMotion) {
+  if (reduceMotion || !animate) {
     return <span className={className}>{text}</span>;
   }
 

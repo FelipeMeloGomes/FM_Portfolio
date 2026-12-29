@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 
-export function useReveal() {
+export function useReveal(enabled = true) {
   useEffect(() => {
+    if (!enabled) return;
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
     if (elements.length === 0) return;
 
@@ -37,6 +38,6 @@ export function useReveal() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [enabled]);
 }
 

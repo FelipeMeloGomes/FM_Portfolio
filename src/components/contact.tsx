@@ -8,13 +8,13 @@ export function Contact({ content }: Props) {
   const { contact } = content;
 
   return (
-    <section id={contact.id} aria-labelledby="contactTitle" className="py-20 sm:py-24">
-      <div className="container-page">
+    <section id={contact.id} aria-labelledby="contactTitle" className="scroll-mt-16 pt-16 md:pt-24 mb-16">
+      <div className="margens">
         <div className="reveal rounded-3xl border border-border bg-card/50 px-6 py-10 sm:px-10 sm:py-14">
           <p className="section-label">05 / {contact.ctaPrimary}</p>
           <h2
             id="contactTitle"
-            className="mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-5xl sm:leading-[1.05]"
+            className="mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-5xl sm:leading-[1.05]"
           >
             {contact.title}
           </h2>
@@ -60,3 +60,5 @@ export function Contact({ content }: Props) {
     </section>
   );
 }
+
+

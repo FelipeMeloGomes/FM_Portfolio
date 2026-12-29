@@ -25,11 +25,6 @@ export type Certification = {
   image: string;
 };
 
-export type StackGroup = {
-  title: string;
-  items: string[];
-};
-
 export type Fact = {
   label: string;
   value: string;
@@ -88,8 +83,14 @@ export type Content = {
     statement: string;
     paragraphs: string[];
     facts: Fact[];
-    stackTitle: string;
-    stackGroups: StackGroup[];
+    portraitAlt: string;
+  };
+  stack: {
+    id: string;
+    label: string;
+    pauseLabel: string;
+    resumeLabel: string;
+    items: string[];
   };
   career: {
     id: string;
@@ -157,9 +158,9 @@ export const pt: Content = {
     localeAria: "Switch to English",
     localeTitle: "English",
     links: [
+      { label: "Início", href: "#home" },
       { label: "Projetos", href: "#work" },
       { label: "Sobre", href: "#about" },
-      { label: "Stack", href: "#stack" },
       { label: "Carreira", href: "#carreira" },
       { label: "Certificações", href: "#certifications" },
       { label: "Contato", href: "#contact" },
@@ -190,7 +191,7 @@ export const pt: Content = {
       {
         name: "FM Blog",
         description: "Plataforma de blog full-stack com autenticação, editor rich text e comentários em tempo real.",
-        stack: "React, TypeScript e Firebase",
+        stack: "React, TypeScript, Firebase, Chakra UI e Tailwind CSS",
         url: "https://fm-blog.vercel.app/",
         codeUrl: "https://github.com/FelipeMeloGomes/FM_Blog",
         codeLabel: "Ver código",
@@ -200,7 +201,7 @@ export const pt: Content = {
       {
         name: "FM Shop",
         description: "E-commerce pronto para produção com checkout Stripe, CMS headless e autenticação integrada.",
-        stack: "Next.js, Stripe e Sanity",
+        stack: "Next.js, Stripe, Shadcn-ui, TypeScript, Tailwind CSS, Vercel e Vitest",
         url: "https://fm-ecommerce-jade.vercel.app/",
         codeUrl: "https://github.com/FelipeMeloGomes/FM_Ecommerce",
         codeLabel: "Ver código",
@@ -210,7 +211,7 @@ export const pt: Content = {
       {
         name: "FM Optimize",
         description: "Aplicativo desktop para Windows com scripts de otimização, limpeza e rede, atualização automática e IPC validada com Zod.",
-        stack: "Electron, React, TypeScript",
+        stack: "Electron, React, TypeScript, Tailwind CSS, PowerShell, Otimização e Desempenho",
         url: "https://fmoptimize.vercel.app",
         codeUrl: "https://github.com/FelipeMeloGomes/FM_Optimization",
         codeLabel: "Ver código",
@@ -233,14 +234,37 @@ export const pt: Content = {
       { label: "Lendo agora", value: "Arquitetura Limpa, de Robert C. Martin" },
       { label: "Foco", value: "Produtos web full-stack, do dado à interface" },
     ],
-    stackTitle: "Stack",
-    stackGroups: [
-      { title: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
-      { title: "Backend", items: ["PHP e Laravel", "Node.js", "PostgreSQL e MySQL", "REST APIs", "Python"] },
-      { title: "Ferramentas", items: ["Git e GitHub", "Docker", "Linux", "Figma e Pest"] },
-      { title: "Cloud/DevOps", items: ["AWS (EC2, S3, CloudWatch)", "GitHub Actions (CI/CD)"] },
-      { title: "Mobile", items: ["React Native"] },
-      { title: "Outros", items: ["Supabase", "Firebase", "Electron", "Jest"] },
+    portraitAlt: "Retrato de Felipe Melo Gomes",
+  },
+  stack: {
+    id: "stack",
+    label: "Tecnologias",
+    pauseLabel: "Pausar carrossel de tecnologias",
+    resumeLabel: "Retomar carrossel de tecnologias",
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "PHP",
+      "Laravel",
+      "Node.js",
+      "PostgreSQL",
+      "MySQL",
+      "Python",
+      "Git",
+      "GitHub",
+      "Docker",
+      "Linux",
+      "Figma",
+      "GitHub Actions",
+      "AWS",
+      "React Native",
+      "Supabase",
+      "Firebase",
+      "Electron",
+      "Jest",
+      "Vite",
     ],
   },
   career: {

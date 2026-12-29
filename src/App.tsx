@@ -1,23 +1,47 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
 import { getLocale } from "@/lib/site";
 import { useReveal } from "@/hooks/use-reveal";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
+import { Intro } from "@/components/intro";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
+import { TechMarquee } from "@/components/tech-marquee";
 import { Projects } from "@/components/projects";
 import { About } from "@/components/about";
 import { Career } from "@/components/career";
 import { Certifications } from "@/components/certifications";
 import { Contact } from "@/components/contact";
 import { SiteFooter } from "@/components/site-footer";
+import { BackToHomeButton } from "@/components/back-to-home-button";
 
 export function App() {
   const locale = getLocale();
   const content = locale === "en" ? en : pt;
   const scrollTo = useSmoothScroll();
-  useReveal();
+
+  const [introDone, setIntroDone] = useState(() => {
+    try {
+      if (sessionStorage.getItem("fm-intro-seen") === "1") return true;
+    } catch {
+      // Storage may be unavailable; fall through to the motion preference.
+    }
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+  const [introMounted, setIntroMounted] = useState(!introDone);
+
+  const handleReveal = useCallback(() => setIntroDone(true), []);
+  const handleIntroDone = useCallback(() => setIntroMounted(false), []);
+
+  useReveal(introDone);
+
+  useEffect(() => {
+    document.documentElement.dataset.intro = introDone ? "done" : "active";
+    return () => {
+      delete document.documentElement.dataset.intro;
+    };
+  }, [introDone]);
 
   useEffect(() => {
     document.documentElement.lang = content.htmlLang;
@@ -46,9 +70,12 @@ export function App() {
       >
         {content.nav.skip}
       </a>
+      {introMounted ? <Intro onReveal={handleReveal} onDone={handleIntroDone} /> : null}
       <SiteHeader content={content} />
       <main id="main">
-        <Hero content={content} />
+        <Hero content={content} introDone={introDone}>
+          <TechMarquee content={content} />
+        </Hero>
         <Projects content={content} />
         <About content={content} />
         <Career content={content} />
@@ -56,6 +83,7 @@ export function App() {
         <Contact content={content} />
       </main>
       <SiteFooter content={content} />
+      <BackToHomeButton />
     </div>
   );
 }

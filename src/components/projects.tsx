@@ -2,23 +2,37 @@ import { ArrowUpRight } from "lucide-react";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 type Props = { content: Content };
+
+function splitStack(stack: string): string[] {
+  return stack
+    .split(/,\s*|\s+e\s+|\s+and\s+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
 
 export function Projects({ content }: Props) {
   const { work } = content;
 
   return (
-    <section id={work.id} aria-labelledby="workTitle" className="border-b border-border py-20 sm:py-24">
-      <div className="container-page">
+    <section id={work.id} aria-labelledby="workTitle" className="scroll-mt-16 border-b border-border py-16 md:py-24">
+      <div className="margens">
         <header className="reveal grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-end md:gap-10">
           <div>
             <p className="section-label">01 / {work.title}</p>
             <h2
               id="workTitle"
-              className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl"
+              className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl"
             >
               {work.title}
             </h2>
@@ -26,65 +40,90 @@ export function Projects({ content }: Props) {
           <p className="max-w-md text-sm leading-7 text-muted-foreground sm:text-[0.95rem]">{work.lead}</p>
         </header>
 
-        <div className="mt-12 flex flex-col">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {work.projects.map((project, index) => (
-            <article key={project.name} className="reveal" style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}>
-              {index > 0 ? <Separator className="mb-0" /> : null}
-              <div className="grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_280px] md:items-center md:gap-10 md:py-10">
-                <div className="max-w-xl">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={work.openLabel(project.name)}
-                    className="group inline-flex flex-col gap-3"
-                  >
-                    <h3 className="inline-flex items-center gap-2 text-2xl font-semibold tracking-[-0.03em] text-foreground transition-colors duration-200 group-hover:text-primary sm:text-[1.7rem]">
-                      {project.name}
-                      <ArrowUpRight
-                        className="size-4 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
-                        aria-hidden="true"
-                      />
-                    </h3>
-                    <p className="text-[0.95rem] leading-7 text-muted-foreground">{project.description}</p>
-                  </a>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <Badge variant="secondary" className="font-normal text-muted-foreground">
-                      {project.stack}
-                    </Badge>
-                    <a
-                      href={project.codeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors duration-200 hover:text-foreground"
-                    >
-                      {project.codeLabel}
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-
+            <article
+              key={project.name}
+              className="reveal h-full"
+              style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
+            >
+              <Card className="group flex h-full flex-col overflow-hidden border-border/80 bg-card shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-sm">
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={work.openLabel(project.name)}
-                  className="group block"
+                  className="block border-b border-border/70 bg-muted/30"
                 >
-                  <Card className="overflow-hidden border-border/80 bg-muted/30 shadow-none transition-all duration-300 group-hover:border-border group-hover:shadow-sm">
-                    <CardContent className="p-2">
-                      <div className="overflow-hidden rounded-lg bg-muted">
-                        <img
-                          src={getAssetPath(project.image)}
-                          alt={project.imageAlt}
-                          loading="lazy"
-                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <div className="overflow-hidden p-2">
+                    <div className="overflow-hidden rounded-lg bg-muted">
+                      <img
+                        src={getAssetPath(project.image)}
+                        alt={project.imageAlt}
+                        loading="lazy"
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
                 </a>
-              </div>
+
+                <CardHeader className="gap-3 p-5 pb-0">
+                  <div className="flex items-start justify-between gap-4">
+                    <CardTitle className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-[1.35rem]">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={work.openLabel(project.name)}
+                        className="inline-flex items-center gap-2 transition-colors duration-200 hover:text-primary"
+                      >
+                        <span>{project.name}</span>
+                        <ArrowUpRight
+                          className="size-4 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </CardTitle>
+                  </div>
+                  <CardDescription className="text-[0.95rem] leading-7 text-muted-foreground">
+                    {project.description}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent className="flex-1 p-5 pt-4">
+                  <div className="flex flex-wrap gap-2">
+                    {splitStack(project.stack).map((item) => (
+                      <Badge
+                        key={item}
+                        variant="secondary"
+                        className="rounded-md px-2.5 py-1 font-normal text-muted-foreground"
+                      >
+                        {item}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+
+                <CardFooter className="gap-3 p-5 pt-0">
+                  <Button asChild variant="outline" size="sm" className="rounded-full">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={work.openLabel(project.name)}
+                    >
+                      {work.openLabel(project.name)}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </Button>
+                  <Button asChild variant="ghost" size="sm" className="rounded-full text-muted-foreground">
+                    <a href={project.codeUrl} target="_blank" rel="noopener noreferrer">
+                      {project.codeLabel}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </Button>
+                </CardFooter>
+              </Card>
             </article>
           ))}
         </div>
