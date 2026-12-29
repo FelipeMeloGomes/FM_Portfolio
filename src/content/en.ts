@@ -80,7 +80,7 @@ export const en: Content = {
         url: "https://fmoptimize.vercel.app",
         codeUrl: "https://github.com/FelipeMeloGomes/FM_Optimization",
         codeLabel: "View code",
-        image: "assets/img/logo.webp",
+        image: "assets/img/projects/FM-Optimize.webp",
         imageAlt: "FM Optimize project",
       },
     ],
