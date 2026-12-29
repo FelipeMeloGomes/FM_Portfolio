@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/assets/img/logo.webp" alt="Felipe Melo Gomes" width="120" height="120" style="border-radius: 50%;">
+  <img src="public/assets/img/FM-monogram.svg" alt="Monograma FM - Felipe Melo Gomes" width="120" height="120">
 </p>
 
 <h1 align="center">Felipe Melo Gomes - Portfólio</h1>
