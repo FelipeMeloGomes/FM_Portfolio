@@ -1,11 +1,15 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Moon, Sun, X } from "lucide-react";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
 import { useTheme } from "@/hooks/use-theme";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
+import { cn } from "@/lib/utils";
 
 type Props = { content: Content };
+
+// Shrinking gaps (28ms down to 12ms): last item (124ms + 240ms) lands with the 360ms circle; exit has 0ms delay.
+const MENU_ITEM_DELAYS = [24, 52, 76, 96, 112, 124];
 
 export function SiteHeader({ content }: Props) {
   const { theme, toggleTheme } = useTheme();
@@ -13,7 +17,25 @@ export function SiteHeader({ content }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const scrollTo = useSmoothScroll();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const isDark = theme === "dark";
+
+  const syncMenuOrigin = useCallback(() => {
+    const button = menuButtonRef.current;
+    const overlay = overlayRef.current;
+    if (!button || !overlay) return;
+    const rect = button.getBoundingClientRect();
+    overlay.style.setProperty("--menu-origin-x", `${rect.left + rect.width / 2}px`);
+    overlay.style.setProperty("--menu-origin-y", `${rect.top + rect.height / 2}px`);
+  }, []);
+
+  useEffect(() => {
+    syncMenuOrigin();
+    window.addEventListener("resize", syncMenuOrigin);
+    return () => window.removeEventListener("resize", syncMenuOrigin);
+  }, [syncMenuOrigin]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -52,22 +74,50 @@ export function SiteHeader({ content }: Props) {
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
+    const menuButton = menuButtonRef.current;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus({ preventScroll: true });
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key === "Tab") {
+        const overlay = overlayRef.current;
+        if (!overlay) return;
+        const focusables = Array.from(
+          overlay.querySelectorAll<HTMLElement>('button, a[href], [tabindex]:not([tabindex="-1"])'),
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
+      menuButton?.focus({ preventScroll: true });
     };
   }, [open]);
 
   const handleNavClick = (href: string, closeMenu = false) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!href.startsWith("#")) return;
     event.preventDefault();
+    if (closeMenu) {
+      setOpen(false);
+      document.body.style.overflow = "";
+    }
     scrollTo(href);
-    if (closeMenu) setOpen(false);
     window.history.pushState(null, "", href);
   };
 
@@ -116,12 +166,16 @@ export function SiteHeader({ content }: Props) {
               className="site-header-contact"
             >
               {content.hero.ctaSecondary}
-              <ArrowUpRight className="size-[18px] -rotate-45 transition-transform duration-200" aria-hidden="true" />
+              <ArrowUpRight className="site-header-contact-arrow size-[18px] -rotate-45" aria-hidden="true" />
             </a>
 
             <button
+              ref={menuButtonRef}
               type="button"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                syncMenuOrigin();
+                setOpen(true);
+              }}
               aria-label={content.nav.menuOpen}
               aria-expanded={open}
               aria-controls="site-menu"
@@ -135,7 +189,7 @@ export function SiteHeader({ content }: Props) {
               type="button"
               onClick={() => toggleTheme()}
               aria-label={isDark ? content.nav.themeLight : content.nav.themeDark}
-              className="site-header-theme-button rounded-full p-2 transition-colors hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="site-header-theme-button rounded-full p-2 hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
               {isDark ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
             </button>
@@ -144,14 +198,16 @@ export function SiteHeader({ content }: Props) {
       </header>
 
       <div
+        ref={overlayRef}
         id="site-menu"
         role="dialog"
         aria-modal="true"
         aria-label={content.nav.menuAria}
         inert={!open}
-        className={`site-menu-overlay${open ? " is-open" : ""}`}
+        className={cn("site-menu-overlay", open && "is-open")}
       >
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={() => setOpen(false)}
           aria-label={content.nav.menuClose}
@@ -163,7 +219,11 @@ export function SiteHeader({ content }: Props) {
 
         <ul className="site-menu-list">
           {content.nav.links.map((link, index) => (
-            <li key={link.href} className="site-menu-link" style={{ transitionDelay: open ? `${120 + index * 45}ms` : "0ms" }}>
+            <li
+              key={link.href}
+              className="site-menu-link"
+              style={{ ["--menu-item-delay" as string]: `${MENU_ITEM_DELAYS[Math.min(index, MENU_ITEM_DELAYS.length - 1)]}ms` }}
+            >
               <a href={link.href} onClick={handleNavClick(link.href, true)}>
                 {link.label}
               </a>

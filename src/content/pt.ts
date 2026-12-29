@@ -45,6 +45,7 @@ export type Content = {
     menuAria: string;
     menuOpen: string;
     menuClose: string;
+    backToTop: string;
     themeLight: string;
     themeDark: string;
     localeLabel: string;
@@ -151,6 +152,7 @@ export const pt: Content = {
     menuAria: "Menu móvel",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
+    backToTop: "Voltar ao início",
     themeLight: "Ativar tema claro",
     themeDark: "Ativar tema escuro",
     localeLabel: "EN",

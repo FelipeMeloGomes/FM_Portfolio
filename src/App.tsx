@@ -83,7 +83,7 @@ export function App() {
         <Contact content={content} />
       </main>
       <SiteFooter content={content} />
-      <BackToHomeButton />
+      <BackToHomeButton label={content.nav.backToTop} />
     </div>
   );
 }

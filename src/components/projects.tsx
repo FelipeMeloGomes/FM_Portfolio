@@ -45,9 +45,9 @@ export function Projects({ content }: Props) {
             <article
               key={project.name}
               className="reveal h-full"
-              style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
+              style={{ ["--reveal-delay" as string]: `${Math.min(index, 2) * 40}ms` }}
             >
-              <Card className="group flex h-full flex-col overflow-hidden border-border/80 bg-card shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-sm">
+              <Card className="project-card group flex h-full flex-col overflow-hidden border-border/80 bg-card shadow-none">
                 <a
                   href={project.url}
                   target="_blank"
@@ -61,7 +61,7 @@ export function Projects({ content }: Props) {
                         src={getAssetPath(project.image)}
                         alt={project.imageAlt}
                         loading="lazy"
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                       />
                     </div>
                   </div>
@@ -79,7 +79,7 @@ export function Projects({ content }: Props) {
                       >
                         <span>{project.name}</span>
                         <ArrowUpRight
-                          className="size-4 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                          className="size-4 text-muted-foreground transition-[transform,translate,color] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
                           aria-hidden="true"
                         />
                       </a>

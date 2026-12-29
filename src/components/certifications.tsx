@@ -64,22 +64,22 @@ export function Certifications({ content }: Props) {
                   className="pl-4 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
                 >
                   <article className="h-full">
-                    <Card className="group flex h-full flex-col overflow-hidden border-border/70 bg-card/60 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-sm">
+                    <Card className="cert-card group flex h-full flex-col overflow-hidden border-border/70 bg-card/60 shadow-none">
                       <CardContent className="p-3 pb-0">
                         <button
                           type="button"
                           onClick={() => setSelected(index)}
                           aria-label={item.title}
-                          className="relative block w-full overflow-hidden rounded-lg border border-border/70 bg-white"
+                          className="peer relative block w-full overflow-hidden rounded-lg border border-border/70 bg-white transition-[border-color,scale] duration-[200ms,160ms] ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         >
                           <img
                             src={getAssetPath(item.image)}
                             alt={item.title}
                             loading="lazy"
                             decoding="async"
-                            className="aspect-[4/3] w-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                            className="aspect-[4/3] w-full object-contain p-3 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                           />
-                          <span className="absolute bottom-2 right-2 grid size-7 place-items-center rounded-md border border-border bg-background/90 text-muted-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
+                          <span className="absolute bottom-2 right-2 grid size-7 place-items-center rounded-md border border-border bg-background/90 text-muted-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 peer-focus-visible:opacity-100">
                             <Maximize2 className="size-3.5" aria-hidden="true" />
                           </span>
                         </button>

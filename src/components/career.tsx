@@ -46,7 +46,7 @@ export function Career({ content }: Props) {
               <li
                 key={`${item.year}-${item.role}-${item.org}`}
                 className="career-item reveal career-reveal relative pl-8"
-                style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}
+                style={{ ["--reveal-delay" as string]: `${Math.min(index, 2) * 40}ms` }}
               >
                 <span
                   aria-hidden="true"

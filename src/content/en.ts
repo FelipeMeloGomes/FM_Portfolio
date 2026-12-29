@@ -15,6 +15,7 @@ export const en: Content = {
     menuAria: "Mobile menu",
     menuOpen: "Open menu",
     menuClose: "Close menu",
+    backToTop: "Back to top",
     themeLight: "Enable light theme",
     themeDark: "Enable dark theme",
     localeLabel: "PT",
