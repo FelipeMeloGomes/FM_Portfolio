@@ -34,7 +34,7 @@ export function BackToHomeButton({ label }: Props) {
 
   const handleClick = () => {
     scrollTo("#home", { offset: 0 });
-    window.history.pushState(null, "", "#home");
+    window.history.pushState(null, "", window.location.pathname + window.location.search);
   };
 
   return (

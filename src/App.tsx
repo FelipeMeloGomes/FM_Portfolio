@@ -53,6 +53,11 @@ export function App() {
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash) return;
+    if (hash === "#home") {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const id = window.setTimeout(() => scrollTo(hash), 60);
     return () => window.clearTimeout(id);
   }, [scrollTo]);

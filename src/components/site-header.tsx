@@ -130,7 +130,8 @@ export function SiteHeader({ content }: Props) {
       document.body.style.overflow = "";
     }
     scrollTo(href);
-    window.history.pushState(null, "", href);
+    const nextUrl = href === "#home" ? window.location.pathname + window.location.search : href;
+    window.history.pushState(null, "", nextUrl);
   };
 
   return (
