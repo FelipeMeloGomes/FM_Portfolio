@@ -12,14 +12,17 @@
   <a href="https://fm-portfolio-six.vercel.app/#home" target="_blank">
     <img src="https://img.shields.io/badge/Live-fm--portfolio--six.vercel.app-1f4bff?style=flat-square" alt="Site ao vivo">
   </a>
-  <a href="https://github.com/FelipeMelogomes" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-FelipeMelogomes-181717?style=flat-square&logo=github" alt="GitHub">
+  <a href="https://github.com/FelipeMeloGomes" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-FelipeMeloGomes-181717?style=flat-square&logo=github" alt="GitHub">
   </a>
   <a href="https://www.linkedin.com/in/felipemelog/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-felipemelog-0A66C2?style=flat-square&logo=linkedin" alt="LinkedIn">
   </a>
-  <a href="mailto:felipemelog@gmail.com">
-    <img src="https://img.shields.io/badge/Email-felipemelog@gmail.com-EA4335?style=flat-square&logo=gmail" alt="E-mail">
+  <a href="https://wa.me/5564992600637?text=Ol%C3%A1%2C%20Felipe%20Melo%20Gomes!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank">
+    <img src="https://img.shields.io/badge/WhatsApp-(64)%2099260--0637-25D366?style=flat-square&logo=whatsapp&logoColor=white" alt="WhatsApp">
+  </a>
+  <a href="mailto:felipemelogomes36@gmail.com">
+    <img src="https://img.shields.io/badge/Email-felipemelogomes36@gmail.com-EA4335?style=flat-square&logo=gmail" alt="E-mail">
   </a>
 </p>
 
@@ -36,8 +39,10 @@ Portfólio pessoal reconstruído com **Vite + React + TypeScript**, usando compo
 - **Tema claro/escuro** - persistido no `localStorage`, respeita a preferência do sistema
 - **Animações suaves** - curvas compartilhadas em CSS, Motion no hero/avatar e revelação ao rolar com IntersectionObserver
 - **Responsivo** - layout mobile-first e menu mobile com revelação circular
-- **Acessível** - HTML semântico, rótulos ARIA, skip link, foco visível, foco controlado no menu mobile e suporte a `prefers-reduced-motion`
-- **SEO** - JSON-LD (Person), metadados e estrutura semântica
+- **Acessível** - HTML semântico, rótulos ARIA (incluindo links de código com nome do projeto), skip link, foco visível, foco controlado no menu mobile e suporte a `prefers-reduced-motion`
+- **Contato direto** - botão “Falar comigo” no header e na seção de contato abre o WhatsApp (`5564992600637`) com mensagem pronta em PT/EN
+- **SEO** - JSON-LD (Person), Open Graph, Twitter Card, metadados por idioma e estrutura semântica
+- **Build otimizado** - vendor chunks separados (React, Motion, Radix e ícones) para reduzir o bundle inicial
 
 ### Animações e movimento
 
@@ -52,13 +57,14 @@ Portfólio pessoal reconstruído com **Vite + React + TypeScript**, usando compo
 
 | Seção | Descrição |
 |-------|-----------|
-| **Hero** | Apresentação, cargo, CTAs, links sociais e download do currículo |
+| **Header** | Navegação por seção com destaque ativo no scroll, link “Contato”, botão “Falar comigo” (WhatsApp) e alternância de tema |
+| **Hero** | Apresentação, cargo, CTA “Ver projetos”, ícones de GitHub/LinkedIn e download do currículo |
 | **Tecnologias** | Marquee contínuo de tecnologias com controle de pausar/retomar |
 | **Projetos** | Produtos em produção com links (FM Blog, FM Shop, FM Optimize) |
 | **Sobre** | Retrato, resumo e fatos (formação, leitura e foco) |
 | **Carreira** | Timeline com linha de progresso na rolagem, experiências e formação |
-| **Certificações** | Carrossel de certificados (Embla) com visualização em modal (Radix Dialog) |
-| **Contato** | GitHub, LinkedIn e e-mail (links diretos) |
+| **Certificações** | Carrossel de certificados (Embla) com modal (Radix Dialog): navegação por setas, arraste e teclado, contador e pré-carga das imagens vizinhas |
+| **Contato** | WhatsApp (mensagem padrão), GitHub e e-mail (links diretos) |
 
 ### Stack técnica
 
@@ -135,5 +141,5 @@ MIT — sinta-se à vontade para usar como referência para o seu próprio portf
 ---
 
 <p align="center">
-  Feito com carinho por <a href="https://github.com/FelipeMelogomes">Felipe Melo Gomes</a>
+  Feito com carinho por <a href="https://github.com/FelipeMeloGomes">Felipe Melo Gomes</a>
 </p>
