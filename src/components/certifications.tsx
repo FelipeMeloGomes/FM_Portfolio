@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { ArrowUpRight, Maximize2 } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 import {
   Dialog,
@@ -28,7 +30,32 @@ const LINKEDIN_CERTIFICATIONS = "https://www.linkedin.com/in/felipemelog/details
 export function Certifications({ content }: Props) {
   const { certifications } = content;
   const [selected, setSelected] = useState<number | null>(null);
+  const [api, setApi] = useState<CarouselApi>();
   const activeItem = selected === null ? null : certifications.items[selected] ?? null;
+  const dragX = useMotionValue(0);
+  const reduceMotion = useReducedMotion();
+  const count = certifications.items.length;
+
+  useEffect(() => {
+    if (selected === null || count === 0) return;
+    for (const offset of [-1, 1]) {
+      const image = new Image();
+      image.src = getAssetPath(certifications.items[(selected + offset + count) % count].image);
+    }
+  }, [selected, count, certifications.items]);
+
+  const go = useCallback(
+    (delta: number) => {
+      setSelected((current) =>
+        current === null || count === 0 ? current : (current + delta + count) % count,
+      );
+    },
+    [count],
+  );
+
+  const settleDrag = useCallback(() => {
+    animate(dragX, 0, reduceMotion ? { duration: 0 } : { type: "spring", duration: 0.35, bounce: 0.12 });
+  }, [dragX, reduceMotion]);
 
   return (
     <section id={certifications.id} aria-labelledby="certTitle" className="scroll-mt-16 border-b border-border py-16 md:py-24">
@@ -54,6 +81,7 @@ export function Certifications({ content }: Props) {
               align: "start",
               loop: false,
             }}
+            setApi={setApi}
             className="w-full"
             aria-label={certifications.title}
           >
@@ -118,26 +146,87 @@ export function Certifications({ content }: Props) {
         </div>
       </div>
 
-      <Dialog open={activeItem !== null} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="sm:max-w-2xl">
-          {activeItem ? (
+      <Dialog
+        open={activeItem !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            if (selected !== null) api?.scrollTo(selected);
+            setSelected(null);
+          }
+        }}
+      >
+        <DialogContent
+          className="sm:max-w-2xl"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              go(-1);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              go(1);
+            }
+          }}
+        >
+          {activeItem && selected !== null ? (
             <>
-              <DialogHeader>
-                <DialogTitle>{activeItem.title}</DialogTitle>
+              <DialogHeader className="pr-8">
+                <div className="flex items-baseline justify-between gap-3">
+                  <DialogTitle>{activeItem.title}</DialogTitle>
+                  <span className="shrink-0 font-mono text-xs text-muted-foreground" aria-live="polite">
+                    {selected + 1} / {count}
+                  </span>
+                </div>
                 <DialogDescription>
                   {activeItem.issuer} · {activeItem.year}
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="overflow-hidden rounded-lg border border-border/70 bg-white">
+              <motion.div
+                className="cert-viewer overflow-hidden rounded-lg border border-border/70 bg-white"
+                style={{ x: dragX }}
+                drag="x"
+                dragElastic={1}
+                dragMomentum={false}
+                onDragEnd={(_, info) => {
+                  const delta =
+                    info.offset.x < -60 || info.velocity.x < -500
+                      ? 1
+                      : info.offset.x > 60 || info.velocity.x > 500
+                        ? -1
+                        : 0;
+                  if (delta !== 0) go(delta);
+                  settleDrag();
+                }}
+              >
                 <img
                   src={getAssetPath(activeItem.image)}
                   alt={activeItem.title}
+                  draggable={false}
                   className="aspect-[4/3] w-full object-contain p-4 sm:p-6"
                 />
-              </div>
+              </motion.div>
 
-              <DialogFooter>
+              <DialogFooter className="items-center sm:justify-between">
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    onClick={() => go(-1)}
+                    aria-label={certifications.prevLabel}
+                  >
+                    <ChevronLeft aria-hidden="true" />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    onClick={() => go(1)}
+                    aria-label={certifications.nextLabel}
+                  >
+                    <ChevronRight aria-hidden="true" />
+                  </Button>
+                </div>
                 <Button asChild size="sm">
                   <a href={LINKEDIN_CERTIFICATIONS} target="_blank" rel="noopener noreferrer">
                     <span className="max-w-[16rem] truncate">{activeItem.title}</span>
