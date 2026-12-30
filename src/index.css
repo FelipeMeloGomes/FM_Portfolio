@@ -367,10 +367,10 @@ main > section { transition: border-color 180ms ease; }
   .site-menu-close:hover { border-color: color-mix(in srgb, var(--foreground) 45%, transparent); }
   .site-menu-control:hover { color: var(--primary); border-color: var(--primary); }
 }
-@media (min-width: 940px) {
+@media (min-width: 1080px) {
   .site-header-menu-button { display: none; }
 }
-@media (max-width: 939px) {
+@media (max-width: 1079px) {
   .margens { width: 90%; }
   .site-header-nav,
   .site-header[data-scrolled="true"] .site-header-nav { height: 68px; }
@@ -799,6 +799,15 @@ main > section { transition: border-color 180ms ease; }
     transform: translateY(3px);
   }
 }
+
+/* Certificate viewer drag affordance */
+.cert-viewer {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.cert-viewer:active { cursor: grabbing; }
+.cert-viewer img { pointer-events: none; }
 
 /* Career timeline */
 .career-rail-fill {
