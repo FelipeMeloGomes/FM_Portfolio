@@ -103,12 +103,15 @@ export type Content = {
     id: string;
     title: string;
     lead: string;
+    prevLabel: string;
+    nextLabel: string;
     items: Certification[];
   };
   contact: {
     id: string;
     title: string;
     note: string;
+    email: string;
     ctaPrimary: string;
     ctaGithub: string;
     ctaEmail: string;
@@ -310,12 +313,15 @@ export const pt: Content = {
     id: "certifications",
     title: "Certificações",
     lead: "Doze certificados concluídos entre 2023 e 2026, de fundamentos de front-end a cloud, segurança e código limpo.",
+    prevLabel: "Certificação anterior",
+    nextLabel: "Próxima certificação",
     items: certificationsPt,
   },
   contact: {
     id: "contact",
     title: "Vamos construir algo que funcione.",
     note: "Aberto a oportunidades full-stack e projetos freelance.",
+    email: "felipemelogomes36@gmail.com",
     ctaPrimary: "Falar comigo",
     ctaGithub: "Ver GitHub",
     ctaEmail: "E-mail",

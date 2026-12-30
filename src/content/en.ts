@@ -173,6 +173,8 @@ export const en: Content = {
     id: "certifications",
     title: "Certifications",
     lead: "Twelve certificates completed between 2023 and 2026, from front-end fundamentals to cloud, security and clean code.",
+    prevLabel: "Previous certification",
+    nextLabel: "Next certification",
     items: [
       { title: "Anthropic Claude 101", issuer: "Anthropic", year: "2026", image: "assets/certifications/FM-Claude101.webp" },
       { title: "AWS Cloud Practitioner", issuer: "Amazon Web Services (AWS)", year: "2026", image: "assets/certifications/FM-AWS.webp" },
@@ -192,6 +194,7 @@ export const en: Content = {
     id: "contact",
     title: "Let's build something that works.",
     note: "Open to full-stack opportunities and freelance projects.",
+    email: "felipemelogomes36@gmail.com",
     ctaPrimary: "Talk to me",
     ctaGithub: "View GitHub",
     ctaEmail: "Email",

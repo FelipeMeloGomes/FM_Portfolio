@@ -38,7 +38,7 @@ export function Contact({ content }: Props) {
               </a>
             </Button>
             <Button asChild variant="ghost" className="text-muted-foreground">
-              <a href="mailto:felipemelogomes36@gmail.com">
+              <a href={`mailto:${contact.email}`}>
                 <Mail aria-hidden="true" data-icon="inline-start" />
                 {contact.ctaEmail}
               </a>
