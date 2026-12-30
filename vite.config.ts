@@ -40,6 +40,17 @@ export default defineConfig({
         main: resolve(__dirname, "index.html"),
         en: resolve(__dirname, "en.html"),
       },
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("/react/") || id.includes("/react-dom/") || id.includes("/scheduler/")) {
+            return "react-vendor";
+          }
+          if (id.includes("/motion/") || id.includes("/framer-motion/")) return "motion";
+          if (id.includes("/@radix-ui/")) return "radix";
+          if (id.includes("/simple-icons/") || id.includes("/lucide-react/")) return "icons";
+        },
+      },
     },
   },
 });
