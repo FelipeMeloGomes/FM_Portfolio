@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { siGithub } from "simple-icons";
 import type { Content } from "@/content/pt";
 import { getAssetPath } from "@/lib/site";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
@@ -74,11 +75,11 @@ export function Hero({ content, introDone = true, children }: Props) {
             </p>
 
             <div className="hero-enter hero-enter--cta mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild className="hero-cta">
-                <a href="#work" onClick={handleAnchor("#work")}>{hero.ctaPrimary}</a>
-              </Button>
-              <Button asChild variant="outline" className="hero-cta">
-                <a href="#contact" onClick={handleAnchor("#contact")}>{hero.ctaSecondary}</a>
+              <Button asChild size="lg" className="hero-cta hero-cta--primary">
+                <a href="#work" onClick={handleAnchor("#work")}>
+                  {hero.ctaPrimary}
+                  <ArrowDown className="hero-cta-arrow hero-cta-arrow--down size-4" aria-hidden="true" />
+                </a>
               </Button>
               <Button asChild variant="ghost" className="hero-cta text-muted-foreground">
                 <a href={getAssetPath(hero.cvHref)} target="_blank" rel="noopener noreferrer">
@@ -90,24 +91,30 @@ export function Hero({ content, introDone = true, children }: Props) {
               </Button>
             </div>
 
-            <div className="hero-enter hero-enter--social mt-8 flex items-center gap-5 text-sm text-muted-foreground">
+            <div className="hero-enter hero-enter--social mt-8 flex items-center gap-3">
               <a
                 href="https://github.com/FelipeMeloGomes"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-foreground"
+                aria-label={hero.githubLabel}
+                title={hero.githubLabel}
+                className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-background/70 text-foreground/80 shadow-sm transition-[color,border-color,background-color,transform] duration-200 ease-out hover:border-primary/40 hover:bg-primary/5 hover:text-foreground active:scale-[0.97]"
               >
-                {hero.githubLabel}
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
+                  <path d={siGithub.path} />
+                </svg>
               </a>
               <a
                 href="https://www.linkedin.com/in/felipemelog/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-foreground"
+                aria-label={hero.linkedinLabel}
+                title={hero.linkedinLabel}
+                className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-background/70 text-foreground/80 shadow-sm transition-[color,border-color,background-color,transform] duration-200 ease-out hover:border-primary/40 hover:bg-primary/5 hover:text-foreground active:scale-[0.97]"
               >
-                {hero.linkedinLabel}
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
               </a>
             </div>
           </div>

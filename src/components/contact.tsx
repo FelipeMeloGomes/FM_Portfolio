@@ -1,5 +1,7 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { Github, Mail } from "lucide-react";
+import { siWhatsapp } from "simple-icons";
 import type { Content } from "@/content/pt";
+import { getWhatsAppUrl } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 
 type Props = { content: Content };
@@ -22,8 +24,10 @@ export function Contact({ content }: Props) {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild>
-              <a href="https://www.linkedin.com/in/felipemelog/" target="_blank" rel="noopener noreferrer">
-                <Linkedin aria-hidden="true" data-icon="inline-start" />
+              <a href={getWhatsAppUrl(content.locale)} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true" data-icon="inline-start">
+                  <path d={siWhatsapp.path} />
+                </svg>
                 {contact.ctaPrimary}
               </a>
             </Button>
@@ -39,21 +43,6 @@ export function Contact({ content }: Props) {
                 {contact.ctaEmail}
               </a>
             </Button>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-5 border-t border-border pt-6 text-sm text-muted-foreground">
-            {contact.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-foreground"
-              >
-                {link.label}
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-            ))}
           </div>
         </div>
       </div>

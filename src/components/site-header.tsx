@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Moon, Sun, X } from "lucide-react";
 import type { Content } from "@/content/pt";
-import { getAssetPath } from "@/lib/site";
+import { getAssetPath, getWhatsAppUrl } from "@/lib/site";
 import { useTheme } from "@/hooks/use-theme";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { cn } from "@/lib/utils";
@@ -49,25 +49,37 @@ export function SiteHeader({ content }: Props) {
     const nodes = ids.map((id) => document.getElementById(id)).filter((node): node is HTMLElement => !!node);
     if (!nodes.length) return;
 
-    let observer: IntersectionObserver | null = null;
-    const observe = () => {
-      observer?.disconnect();
-      const band = Math.round(window.innerHeight / 3);
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) setActiveId(entry.target.id);
-          }
-        },
-        { rootMargin: `-${band}px 0px -${window.innerHeight - band - 1}px 0px` },
-      );
-      for (const node of nodes) observer.observe(node);
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const headerHeight =
+        document.querySelector<HTMLElement>(".site-header-nav")?.getBoundingClientRect().height ?? 68;
+      const line = headerHeight + Math.round((window.innerHeight - headerHeight) * 0.3);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+
+      // The last section (contact) can be too short to reach the top band when
+      // scroll is clamped at the bottom, so treat bottom-of-page as active.
+      let current = nodes[0].id;
+      if (atBottom) {
+        current = nodes[nodes.length - 1].id;
+      } else {
+        for (const node of nodes) {
+          if (node.getBoundingClientRect().top <= line) current = node.id;
+        }
+      }
+      setActiveId((prev) => (prev === current ? prev : current));
     };
-    observe();
-    window.addEventListener("resize", observe);
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", observe);
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [content.nav.links]);
 
@@ -121,8 +133,6 @@ export function SiteHeader({ content }: Props) {
     window.history.pushState(null, "", href);
   };
 
-  const centerLinks = content.nav.links.filter((link) => link.href !== "#contact");
-
   return (
     <>
       <header className="site-header" data-scrolled={scrolled} data-menu-open={open}>
@@ -144,7 +154,7 @@ export function SiteHeader({ content }: Props) {
           </a>
 
           <div className="site-header-links">
-            {centerLinks.map((link) => {
+            {content.nav.links.map((link) => {
               const id = link.href.replace("#", "");
               return (
                 <a
@@ -161,9 +171,11 @@ export function SiteHeader({ content }: Props) {
 
           <div className="site-header-actions">
             <a
-              href="#contact"
-              onClick={handleNavClick("#contact")}
+              href={getWhatsAppUrl(content.locale)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="site-header-contact"
+              data-active={activeId === "contact" ? "" : undefined}
             >
               {content.hero.ctaSecondary}
               <ArrowUpRight className="site-header-contact-arrow size-[18px] -rotate-45" aria-hidden="true" />

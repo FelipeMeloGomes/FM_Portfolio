@@ -225,6 +225,11 @@ main > section { transition: border-color 180ms ease; }
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, scale 160ms var(--ease-out);
 }
 .site-header-contact:active { scale: 0.97; }
+.site-header-contact[data-active] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
 .site-header-contact-arrow {
   color: var(--primary);
   transition: translate 180ms var(--ease-out);
@@ -778,13 +783,20 @@ main > section { transition: border-color 180ms ease; }
     border-color 200ms ease;
 }
 .hero-cta:active { scale: 0.97; }
+.hero-cta--primary {
+  padding-inline: 1.6rem;
+  box-shadow: 0 10px 28px -14px color-mix(in oklab, var(--primary) 60%, transparent);
+}
 .hero-cta-arrow {
   transition: transform 180ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .hero-portrait-image:hover { transform: scale(1.02); }
-  .hero-cta:hover .hero-cta-arrow {
+  .hero-cta:hover .hero-cta-arrow:not(.hero-cta-arrow--down) {
     transform: translate(0.15rem, -0.15rem);
+  }
+  .hero-cta:hover .hero-cta-arrow--down {
+    transform: translateY(3px);
   }
 }
 
