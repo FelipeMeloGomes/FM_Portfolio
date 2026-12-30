@@ -76,6 +76,7 @@ export type Content = {
     lead: string;
     projects: Project[];
     openLabel: (name: string) => string;
+    codeAriaLabel: (name: string) => string;
   };
   about: {
     id: string;
@@ -192,6 +193,7 @@ export const pt: Content = {
     title: "Projetos",
     lead: "Produtos full-stack e ferramentas em produção, do modelo de dados ao deploy.",
     openLabel: (name) => `Abrir ${name}`,
+    codeAriaLabel: (name) => `Ver código de ${name}`,
     projects: [
       {
         name: "FM Blog",

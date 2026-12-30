@@ -117,7 +117,12 @@ export function Projects({ content }: Props) {
                     </a>
                   </Button>
                   <Button asChild variant="ghost" size="sm" className="rounded-full text-muted-foreground">
-                    <a href={project.codeUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.codeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={work.codeAriaLabel(project.name)}
+                    >
                       {project.codeLabel}
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </a>

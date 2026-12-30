@@ -52,6 +52,7 @@ export const en: Content = {
     title: "Projects",
     lead: "Full-stack products and tools in production, from data model to deploy.",
     openLabel: (name) => `Open ${name}`,
+    codeAriaLabel: (name) => `View code for ${name}`,
     projects: [
       {
         name: "FM Blog",
