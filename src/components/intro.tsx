@@ -6,7 +6,7 @@ type Props = {
 };
 
 const SESSION_KEY = "fm-intro-seen";
-const HOLD_MS = 900;
+const HOLD_MS = 1100;
 const EXIT_MS = 420;
 const HANDOFF_MS = 140;
 
@@ -59,6 +59,7 @@ export function Intro({ onReveal, onDone }: Props) {
         <div className="intro-mark">
           <span className="intro-letter">F</span>
           <span className="intro-letter">M</span>
+          <span className="intro-letter">G</span>
           <span className="intro-cursor" />
         </div>
         <div className="intro-rule" />

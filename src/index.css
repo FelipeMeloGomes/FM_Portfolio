@@ -711,7 +711,7 @@ main > section { transition: border-color 180ms ease; }
   display: inline-flex;
   align-items: center;
   font-family: var(--font-sans);
-  font-size: clamp(4.5rem, 18vw, 9rem);
+  font-size: clamp(3.75rem, 16vw, 9rem);
   font-weight: 700;
   letter-spacing: -0.08em;
   line-height: 1;
@@ -735,7 +735,8 @@ main > section { transition: border-color 180ms ease; }
   animation: intro-write 260ms var(--ease-out) forwards;
 }
 .intro-letter:nth-child(1) { animation-delay: 80ms; }
-.intro-letter:nth-child(2) { animation-delay: 300ms; }
+.intro-letter:nth-child(2) { animation-delay: 280ms; }
+.intro-letter:nth-child(3) { animation-delay: 480ms; }
 @keyframes intro-blink {
   50% { opacity: 0; }
 }
@@ -750,12 +751,12 @@ main > section { transition: border-color 180ms ease; }
   background: var(--primary);
   animation:
     intro-blink 420ms steps(1, end) infinite,
-    intro-cursor-out 160ms var(--ease-out) 520ms forwards;
+    intro-cursor-out 160ms var(--ease-out) 700ms forwards;
 }
 .intro-rule {
-  --rule-delay: 460ms;
+  --rule-delay: 680ms;
   margin-top: 1.25rem;
-  width: clamp(6rem, 16vw, 9rem);
+  width: clamp(7rem, 18vw, 11rem);
 }
 [data-intro="active"] .hero-enter,
 [data-intro="active"] .hero-portrait,
